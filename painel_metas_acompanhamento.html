@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acompanhamento de Metas - Dimensão Contratar</title>
+  <title>Acompanhamento de Metas &amp; Estoque Central - Dimensão Contratar</title>
   <style>
     :root {
       --bg-primary: #f8fafc;
@@ -22,6 +22,8 @@
       --danger-light: #fef2f2;
       --info: #0284c7;
       --info-light: #f0f9ff;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
       --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -42,7 +44,7 @@
     }
 
     .container {
-      max-width: 1300px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -51,9 +53,9 @@
       background: var(--bg-card);
       border-radius: 14px;
       border: 1px solid var(--border-color);
-      padding: 24px;
+      padding: 22px 28px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -64,8 +66,8 @@
     .title-group h1 {
       font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #334155;
+      letter-spacing: 0.04em;
+      color: #1e293b;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -73,7 +75,7 @@
     }
 
     .title-group p {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -81,7 +83,7 @@
     .kpi-container {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
@@ -90,7 +92,7 @@
     }
 
     .kpi-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -98,13 +100,17 @@
     }
 
     .kpi-value {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .kpi-value.highlight {
       color: #991b1b;
+    }
+
+    .kpi-value.projected {
+      color: var(--purple);
     }
 
     /* Circular Progress Indicator */
@@ -116,14 +122,14 @@
 
     .progress-circle {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
     }
 
     .progress-circle svg {
       transform: rotate(-90deg);
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
     }
 
     .progress-circle circle {
@@ -139,8 +145,8 @@
     .progress-circle .bar-circle {
       stroke: #991b1b;
       stroke-dasharray: 188.5;
-      stroke-dashoffset: 74.2; /* (1 - 0.6063) * 188.5 */
-      transition: stroke-dashoffset 0.6s ease;
+      stroke-dashoffset: 74.2;
+      transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease;
     }
 
     .circle-inner-text {
@@ -155,8 +161,8 @@
 
     /* Emotion Bar Banner */
     .emotion-banner {
-      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-      border: 1px solid #fecdd3;
+      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 50%, #f5f3ff 100%);
+      border: 1px solid #fed7aa;
       border-radius: 12px;
       padding: 16px 20px;
       margin-bottom: 24px;
@@ -164,6 +170,8 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .emotion-badge {
@@ -180,19 +188,20 @@
 
     .emotion-title {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #9f1239;
     }
 
     .emotion-desc {
       font-size: 0.85rem;
-      color: #4b5563;
+      color: #334155;
       margin-top: 2px;
     }
 
     .btn-actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -228,21 +237,33 @@
       background: var(--brand-orange-dark);
     }
 
-    /* Grid Layout for Cards */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
     }
 
-    /* Table Component */
+    .btn-purple:hover {
+      background: #6d28d9;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    /* Cards and Tables */
     .card {
       background: var(--bg-card);
       border-radius: 12px;
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+      margin-bottom: 24px;
     }
 
     .card-header {
@@ -252,14 +273,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .card-header h2 {
       font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #475569;
+      letter-spacing: 0.04em;
+      color: #334155;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .table-responsive {
@@ -281,6 +307,10 @@
       letter-spacing: 0.03em;
       padding: 12px 14px;
       white-space: nowrap;
+    }
+
+    thead th.th-purple {
+      background: #7c3aed;
     }
 
     thead th.numeric {
@@ -308,10 +338,6 @@
       background-color: #f0fdf4;
     }
 
-    tbody tr.completed:hover {
-      background-color: #dcfce7;
-    }
-
     tfoot td {
       padding: 14px;
       font-weight: 800;
@@ -335,39 +361,21 @@
       font-weight: 700;
     }
 
-    .badge-critical {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .badge-warning {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-
-    .badge-info {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #bae6fd;
-    }
-
-    .badge-success {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
+    .badge-critical { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .badge-warning  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-info     { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .badge-success  { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-purple   { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
 
     .progress-bar-container {
-      width: 100px;
-      height: 8px;
+      width: 90px;
+      height: 7px;
       background: #e2e8f0;
       border-radius: 4px;
       overflow: hidden;
       display: inline-block;
       vertical-align: middle;
-      margin-right: 8px;
+      margin-right: 6px;
     }
 
     .progress-bar-fill {
@@ -375,81 +383,116 @@
       border-radius: 4px;
     }
 
-    /* Simulator Panel */
-    .simulator-panel {
+    /* Central Proposals Inventory Form Section */
+    .central-inventory-section {
       background: #ffffff;
       border-radius: 12px;
-      border: 2px dashed #cbd5e1;
-      padding: 20px;
-      margin-top: 24px;
+      border: 1px solid #cbd5e1;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .simulator-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .simulator-title {
+    .form-title {
       font-size: 1.05rem;
       font-weight: 800;
       color: #1e293b;
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-bottom: 4px;
     }
 
-    .sim-grid {
+    .form-subtitle {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .central-form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .sim-card {
+      grid-template-columns: 2fr 1.3fr 1.3fr 1.4fr auto;
+      gap: 12px;
+      align-items: flex-end;
       background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 14px;
+      margin-bottom: 18px;
     }
 
-    .sim-card-header {
-      font-size: 0.8rem;
+    @media (max-width: 980px) {
+      .central-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.775rem;
       font-weight: 700;
       color: #475569;
-      margin-bottom: 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
-    .sim-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .sim-input-row label {
-      font-size: 0.75rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .sim-input {
+    .form-input, .form-select {
       width: 100%;
-      padding: 6px 10px;
+      padding: 9px 12px;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.85rem;
       font-weight: 600;
-      text-align: right;
+      color: #1e293b;
+      background: #ffffff;
     }
 
-    .sim-input:focus {
+    .form-input:focus, .form-select:focus {
       outline: none;
-      border-color: var(--brand-orange);
-      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+    }
+
+    /* Central Proposals Mini-Table */
+    .proposals-list-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .proposals-list-table th {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .proposals-list-table td {
+      padding: 10px 12px;
+      font-size: 0.825rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .proposals-list-table tr:hover {
+      background-color: #faf5ff;
+    }
+
+    .tag-program {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.725rem;
+      font-weight: 700;
+      background: #ede9fe;
+      color: #5b21b6;
     }
 
     /* Print Styles */
@@ -458,10 +501,10 @@
         padding: 0;
         background: #fff;
       }
-      .btn-actions, .simulator-panel {
+      .btn-actions, .central-form-grid, .btn-danger, #btnToggleCentral {
         display: none !important;
       }
-      .card {
+      .card, .central-inventory-section {
         border: 1px solid #ccc;
         box-shadow: none;
         break-inside: avoid;
@@ -476,43 +519,47 @@
     <header class="header-card">
       <div class="title-group">
         <h1>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
           </svg>
-          Dimensão Contratar
+          Dimensão Contratar &amp; Pipeline Central
         </h1>
         <p>Acompanhamento Operacional da Carteira &bull; Banco do Nordeste / FNE</p>
       </div>
 
       <div class="kpi-container">
-        <!-- Progress Circle & Percentual -->
+        <!-- Circular Gauge -->
         <div class="circle-progress-wrapper">
           <div class="kpi-item">
-            <div class="kpi-label">Percentual</div>
+            <div class="kpi-label">Perf. Realizada</div>
             <div class="kpi-value highlight" id="headerPercentText">60,63%</div>
+            <div style="font-size: 0.72rem; color: #7c3aed; font-weight: 700;" id="headerProjPercentText">c/ Central: 60,63%</div>
           </div>
           <div class="progress-circle">
             <svg>
-              <circle class="bg-circle" cx="36" cy="36" r="30"></circle>
-              <circle class="bar-circle" id="circleBar" cx="36" cy="36" r="30"></circle>
+              <circle class="bg-circle" cx="35" cy="35" r="29"></circle>
+              <circle class="bar-circle" id="circleBar" cx="35" cy="35" r="29"></circle>
             </svg>
             <div class="circle-inner-text" id="circleInnerText">61%</div>
           </div>
         </div>
 
         <div class="kpi-item">
-          <div class="kpi-label">Pontuação Atual</div>
+          <div class="kpi-label">Pontos Realizados</div>
           <div class="kpi-value" id="headerPointsText">29,71</div>
+          <div style="font-size: 0.72rem; color: #64748b;">Máx: 49,00 pts</div>
         </div>
 
         <div class="kpi-item">
-          <div class="kpi-label">Máximo Possível</div>
-          <div class="kpi-value" style="color: #64748b;">49,00</div>
+          <div class="kpi-label">Estoque na Central</div>
+          <div class="kpi-value projected" id="headerCentralVolumeText">R$ 0,00</div>
+          <div style="font-size: 0.72rem; color: #7c3aed; font-weight: 700;" id="headerCentralCountText">0 propostas</div>
         </div>
 
         <div class="kpi-item">
-          <div class="kpi-label">Pontos a Conquistar</div>
-          <div class="kpi-value" style="color: #ea580c;" id="headerMissingPointsText">19,29</div>
+          <div class="kpi-label">Pontuação Projetada</div>
+          <div class="kpi-value" style="color: #7c3aed;" id="headerProjPointsText">29,71</div>
+          <div style="font-size: 0.72rem; color: #ea580c; font-weight: 700;" id="headerMissingPointsText">Faltam: 19,29 pts</div>
         </div>
       </div>
     </header>
@@ -524,7 +571,7 @@
         <div>
           <div class="emotion-title" id="emotionTitle">Aceleração Necessária: Faltam 19,29 pontos!</div>
           <div class="emotion-desc" id="emotionDesc">
-            Foco imediato na <strong>FNE Meta 2</strong> (maior conversão em pontos) e fechar o resíduo de R$ 59,6 mil na <strong>Captação</strong>.
+            Cadastre o estoque de propostas enviadas à Central de Crédito para visualizar o impacto projetado nos pontos da carteira.
           </div>
         </div>
       </div>
@@ -538,120 +585,221 @@
           </svg>
           Imprimir / PDF
         </button>
-        <button class="btn btn-primary" onclick="toggleSimulator()">
+        <button class="btn btn-purple" onclick="carregarExemplosPropostas()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="4" y1="21" x2="4" y2="14"></line>
-            <line x1="4" y1="10" x2="4" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12" y2="3"></line>
-            <line x1="20" y1="21" x2="20" y2="16"></line>
-            <line x1="20" y1="12" x2="20" y2="3"></line>
-            <line x1="1" y1="14" x2="7" y2="14"></line>
-            <line x1="9" y1="8" x2="15" y2="8"></line>
-            <line x1="17" y1="16" x2="23" y2="16"></line>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Simular Contratações
+          Carregar Propostas Exemplo
         </button>
       </div>
     </section>
 
-    <!-- Table 1: Metas da Carteira -->
-    <div class="dashboard-grid">
-      <div class="card">
-        <div class="card-header">
-          <h2>Indicador: Metas da Carteira</h2>
-          <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Posição Vigente</span>
+    <!-- SECTION: ESTOQUE DE PROPOSTAS CENTRAL (CADASTRO E GESTÃO) -->
+    <section class="central-inventory-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <div class="form-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            Estoque de Propostas na Central de Crédito (Esteira / Pipeline)
+          </div>
+          <div class="form-subtitle">
+            Selecione o programa de crédito e informe o valor da proposta para integrar à projeção da carteira.
+          </div>
         </div>
-        <div class="table-responsive">
-          <table>
+        <button class="btn btn-outline" style="font-size: 0.75rem;" onclick="limparTodoEstoque()">
+          🗑 Limpar Estoque Central
+        </button>
+      </div>
+
+      <!-- Formulário de Inclusão com Select -->
+      <form id="formCentralProposal" onsubmit="adicionarPropostaCentral(event)" class="central-form-grid">
+        <div class="form-field">
+          <label>Programa de Crédito *</label>
+          <select id="selectPrograma" class="form-select" required>
+            <option value="">Selecione o Programa de Crédito...</option>
+            <option value="meta2">FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor</option>
+            <option value="meta3">FNE CONTRATAÇÃO META 3 - Portes: Mini, Micro e Pequeno</option>
+            <option value="meta1">FNE CONTRATAÇÃO META 1 - PRONAF (Exceto Agroamigo)</option>
+            <option value="fundos">FUNDOS DE INVESTIMENTOS</option>
+            <option value="captacao">CAPTAÇÃO DE RECURSOS</option>
+            <option value="desembolso">FNE DESEMBOLSO</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Valor da Proposta (R$) *</label>
+          <input 
+            type="number" 
+            id="inputValorProposta" 
+            class="form-input" 
+            placeholder="Ex: 150000.00" 
+            step="1000" 
+            min="100" 
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Nº Proposta / Cliente</label>
+          <input 
+            type="text" 
+            id="inputNomeProposta" 
+            class="form-input" 
+            placeholder="Ex: #48291 - Fazenda São José"
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Fase / Central</label>
+          <select id="selectFaseCentral" class="form-select">
+            <option value="ENVIADO PARA CENTRAL">ENVIADO PARA CENTRAL</option>
+            <option value="EM ANÁLISE NA CENTRAL">EM ANÁLISE NA CENTRAL</option>
+            <option value="PARECER FAVORÁVEL">PARECER FAVORÁVEL</option>
+            <option value="AUTORIZADO ENVIO CENTRAL">AUTORIZADO ENVIO CENTRAL</option>
+            <option value="CONTRATO EM EMISSÃO">CONTRATO EM EMISSÃO</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-purple" style="width: 100%; height: 38px;">
+            ➕ Incluir Proposta
+          </button>
+        </div>
+      </form>
+
+      <!-- Lista de Propostas Cadastradas no Estoque -->
+      <div style="margin-top: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase;">
+            Propostas em Tramitação na Central (<span id="countCentralBadge">0</span>)
+          </span>
+          <span style="font-size: 0.825rem; font-weight: 800; color: #7c3aed;" id="sumCentralBadge">
+            Total Central: R$ 0,00
+          </span>
+        </div>
+
+        <div class="table-responsive" style="max-height: 240px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px;">
+          <table class="proposals-list-table">
             <thead>
               <tr>
-                <th>Variável</th>
-                <th>Status / Emoção</th>
-                <th class="numeric">Qtd</th>
-                <th class="numeric">Valor Realizado (R$) (a)</th>
-                <th class="numeric">Meta | Período (R$) (b)</th>
-                <th class="numeric">Meta | Anual (R$) (c)</th>
-                <th class="numeric">Performance | Período (%) (d=a/b)</th>
+                <th>Proposta / Beneficiário</th>
+                <th>Programa de Crédito</th>
+                <th>Fase / Central</th>
+                <th class="numeric">Valor da Proposta</th>
+                <th style="text-align: center; width: 60px;">Ação</th>
               </tr>
             </thead>
-            <tbody id="metasTableBody">
-              <!-- Rendered dynamically by JS -->
-            </tbody>
-            <tfoot>
+            <tbody id="proposalsListTbody">
               <tr>
-                <td colspan="2">TOTAL</td>
-                <td class="numeric" id="totalQtd">465</td>
-                <td class="numeric" id="totalRealizado">R$ 12.566.559,00</td>
-                <td class="numeric" id="totalMetaPeriodo">R$ 16.257.049,48</td>
-                <td class="numeric" id="totalMetaAnual">R$ 16.848.266,73</td>
-                <td class="numeric" id="totalPerformance">77,30%</td>
+                <td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">
+                  Nenhuma proposta cadastrada no estoque da central. Use o formulário acima para incluir.
+                </td>
               </tr>
-            </tfoot>
+            </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Table 2: Direcionamento para Resultados -->
-      <div class="card">
-        <div class="card-header">
-          <h2>Direcionamento para Resultados (Matriz de Prioridade)</h2>
-          <span style="font-size: 0.775rem; color: #ea580c; font-weight: 700;">19,29 Pontos Disponíveis</span>
-        </div>
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Variável</th>
-                <th>Prioridade / Eficiência</th>
-                <th class="numeric">Performance | Período (%)</th>
-                <th class="numeric">Valor a Realizar | Meta (R$)</th>
-                <th class="numeric">Pontos a Ganhar</th>
-              </tr>
-            </thead>
-            <tbody id="direcionamentoTableBody">
-              <!-- Rendered dynamically by JS -->
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="3">TOTAL DE PONTOS A GANHAR</td>
-                <td class="numeric" id="totalValorARealizar">R$ 4.083.466,83</td>
-                <td class="numeric" style="color: #ea580c; font-size: 1.05rem;" id="totalPontosAGanhar">19,29</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+    <!-- Table 1: Metas da Carteira Integrada com a Central -->
+    <div class="card">
+      <div class="card-header">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Indicador: Metas da Carteira + Composição com Central
+        </h2>
+        <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Realizado + Pipeline Central</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Variável / Programa de Crédito</th>
+              <th>Status / Emoção</th>
+              <th class="numeric">Qtd Realiz.</th>
+              <th class="numeric">Valor Realizado (R$) (a)</th>
+              <th class="numeric th-purple">Estoque Central (R$) (b)</th>
+              <th class="numeric th-purple">Projetado (R$) (a+b)</th>
+              <th class="numeric">Meta Período (R$) (c)</th>
+              <th class="numeric">Perf. Realizada (%) (a/c)</th>
+              <th class="numeric th-purple">Perf. Projetada (%)</th>
+            </tr>
+          </thead>
+          <tbody id="metasTableBody">
+            <!-- Renderizado dinamicamente via JS -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL GERAL</td>
+              <td class="numeric" id="totalQtd">465</td>
+              <td class="numeric" id="totalRealizado">R$ 12.566.559,00</td>
+              <td class="numeric" style="color: #7c3aed;" id="totalCentral">R$ 0,00</td>
+              <td class="numeric" style="color: #7c3aed;" id="totalProjetado">R$ 12.566.559,00</td>
+              <td class="numeric" id="totalMetaPeriodo">R$ 16.257.049,48</td>
+              <td class="numeric" id="totalPerformance">77,30%</td>
+              <td class="numeric" style="color: #7c3aed;" id="totalProjPerformance">77,30%</td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
 
-    <!-- Simulator Section (Interactive Offline Tool) -->
-    <div class="simulator-panel" id="simulatorSection" style="display: none;">
-      <div class="simulator-header">
-        <div class="simulator-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+    <!-- Table 2: Direcionamento para Resultados & Cobertura do Faltante pela Central -->
+    <div class="card">
+      <div class="card-header">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 14 14"></polyline>
           </svg>
-          Simulador Offline: Novos Contratos a Injetar
-        </div>
-        <button class="btn btn-outline" onclick="resetSimulation()" style="font-size: 0.75rem;">
-          Zerar Simulação
-        </button>
+          Direcionamento para Resultados &bull; Impacto da Central nos Pontos
+        </h2>
+        <span style="font-size: 0.775rem; color: #ea580c; font-weight: 700;" id="badgePontosHeader">19,29 Pontos Disponíveis</span>
       </div>
-      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 16px;">
-        Digite abaixo os valores que você prevê contratar nos próximos dias para calcular instantaneamente sua nova performance e pontuação projetada.
-      </p>
-
-      <div class="sim-grid" id="simInputsGrid">
-        <!-- Injetado por JS -->
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Variável / Programa</th>
+              <th>Prioridade / Eficiência</th>
+              <th class="numeric">Valor a Realizar Inicial (R$)</th>
+              <th class="numeric th-purple">Coberto p/ Central (R$)</th>
+              <th class="numeric">Saldo Restante na Rua (R$)</th>
+              <th class="numeric th-purple">Pontos Engatilhados (Central)</th>
+              <th class="numeric">Pontos a Buscar na Rua</th>
+            </tr>
+          </thead>
+          <tbody id="direcionamentoTableBody">
+            <!-- Renderizado dinamicamente via JS -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL</td>
+              <td class="numeric" id="totalValorARealizarInicial">R$ 4.083.466,83</td>
+              <td class="numeric" style="color: #7c3aed;" id="totalCobertoCentral">R$ 0,00</td>
+              <td class="numeric" id="totalSaldoRestanteRua">R$ 4.083.466,83</td>
+              <td class="numeric" style="color: #7c3aed; font-size: 1.05rem;" id="totalPontosEngatilhadosCentral">0,00</td>
+              <td class="numeric" style="color: #ea580c; font-size: 1.05rem;" id="totalPontosRestantesRua">19,29</td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
 
   </div>
 
   <script>
-    // Dados originais extraídos do painel oficial
-    const originalData = [
+    // Definição dos Programas de Crédito e Dados Oficiais das Metas
+    const programConfigs = [
       {
         id: 'meta2',
         name: 'FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor',
@@ -665,7 +813,7 @@
         pontosAGanhar: 9.00,
         prioridade: 'Máxima (R$ 115k / ponto)',
         badgeClass: 'badge-critical',
-        emotion: '🥶 Crítico'
+        defaultEmotion: '🥶 Crítico'
       },
       {
         id: 'meta3',
@@ -680,7 +828,7 @@
         pontosAGanhar: 5.49,
         prioridade: 'Alta (R$ 287k / ponto)',
         badgeClass: 'badge-critical',
-        emotion: '😰 Preocupante'
+        defaultEmotion: '😰 Preocupante'
       },
       {
         id: 'meta1',
@@ -695,7 +843,7 @@
         pontosAGanhar: 3.44,
         prioridade: 'Média (R$ 305k / ponto)',
         badgeClass: 'badge-warning',
-        emotion: '😐 Atenção'
+        defaultEmotion: '😐 Atenção'
       },
       {
         id: 'fundos',
@@ -710,7 +858,7 @@
         pontosAGanhar: 0.96,
         prioridade: 'Baixa (R$ 431k / ponto)',
         badgeClass: 'badge-info',
-        emotion: '😊 No Caminho'
+        defaultEmotion: '😊 No Caminho'
       },
       {
         id: 'captacao',
@@ -725,7 +873,7 @@
         pontosAGanhar: 0.40,
         prioridade: 'Quick Win (R$ 59k p/ cravar)',
         badgeClass: 'badge-warning',
-        emotion: '🔥 Quase Lá'
+        defaultEmotion: '🔥 Quase Lá'
       },
       {
         id: 'desembolso',
@@ -740,26 +888,42 @@
         pontosAGanhar: 0,
         prioridade: 'Meta Concluída ✅',
         badgeClass: 'badge-success',
-        emotion: '🚀 Batida!'
+        defaultEmotion: '🚀 Batida!'
       }
     ];
 
-    // Estado da simulação (incrementos digitados pelo usuário)
-    let simulationAdditions = {
-      meta2: 0,
-      meta3: 0,
-      meta1: 0,
-      fundos: 0,
-      captacao: 0,
-      desembolso: 0
-    };
+    // Estoque de propostas da Central (persistido em localStorage)
+    const STORAGE_KEY = 'pronaf_painel_estoque_central_v1';
+    let centralProposals = [];
+
+    function carregarEstoqueStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          centralProposals = JSON.parse(saved);
+        } else {
+          centralProposals = [];
+        }
+      } catch (e) {
+        console.error('Erro ao ler estoque do storage:', e);
+        centralProposals = [];
+      }
+    }
+
+    function salvarEstoqueStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(centralProposals));
+      } catch (e) {
+        console.error('Erro ao salvar estoque no storage:', e);
+      }
+    }
 
     function formatBRL(value) {
-      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value || 0);
     }
 
     function formatPct(value) {
-      return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+      return (value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
     }
 
     function getProgressColor(pct) {
@@ -770,214 +934,386 @@
       return '#dc2626';
     }
 
-    function renderTables() {
+    function adicionarPropostaCentral(event) {
+      event.preventDefault();
+      const selectProg = document.getElementById('selectPrograma');
+      const inputVal = document.getElementById('inputValorProposta');
+      const inputNome = document.getElementById('inputNomeProposta');
+      const selectFase = document.getElementById('selectFaseCentral');
+
+      const programId = selectProg.value;
+      const valor = parseFloat(inputVal.value);
+      if (!programId || isNaN(valor) || valor <= 0) {
+        alert('Por favor, selecione um programa de crédito e informe um valor válido.');
+        return;
+      }
+
+      const progConfig = programConfigs.find(p => p.id === programId);
+      const novaProposta = {
+        id: 'prop_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+        programId: programId,
+        programName: progConfig ? progConfig.shortName : programId,
+        valor: valor,
+        nome: inputNome.value.trim() || `Proposta #${Math.floor(10000 + Math.random() * 90000)}`,
+        fase: selectFase.value || 'ENVIADO PARA CENTRAL',
+        dataCadastro: new Date().toLocaleDateString('pt-BR')
+      };
+
+      centralProposals.unshift(novaProposta);
+      salvarEstoqueStorage();
+
+      // Reset dos campos de valor e nome
+      inputVal.value = '';
+      inputNome.value = '';
+
+      renderAll();
+    }
+
+    function removerPropostaCentral(id) {
+      centralProposals = centralProposals.filter(p => p.id !== id);
+      salvarEstoqueStorage();
+      renderAll();
+    }
+
+    function limparTodoEstoque() {
+      if (centralProposals.length === 0) return;
+      if (confirm('Tem certeza que deseja remover todas as propostas do estoque da Central?')) {
+        centralProposals = [];
+        salvarEstoqueStorage();
+        renderAll();
+      }
+    }
+
+    function carregarExemplosPropostas() {
+      centralProposals = [
+        {
+          id: 'ex_1',
+          programId: 'meta2',
+          programName: 'FNE Meta 2 (Cada Vez Melhor)',
+          valor: 450000.00,
+          nome: 'Proposta #78210 - Indústria Agro Bahia',
+          fase: 'EM ANÁLISE NA CENTRAL',
+          dataCadastro: new Date().toLocaleDateString('pt-BR')
+        },
+        {
+          id: 'ex_2',
+          programId: 'meta1',
+          programName: 'FNE Meta 1 (PRONAF)',
+          valor: 520000.00,
+          nome: 'Proposta #79344 - Lote 14 Produtores PRONAF A',
+          fase: 'AUTORIZADO ENVIO CENTRAL',
+          dataCadastro: new Date().toLocaleDateString('pt-BR')
+        },
+        {
+          id: 'ex_3',
+          programId: 'meta3',
+          programName: 'FNE Meta 3 (Mini/Micro/Pequeno)',
+          valor: 380000.00,
+          nome: 'Proposta #80122 - Comercial de Rações MPE',
+          fase: 'ENVIADO PARA CENTRAL',
+          dataCadastro: new Date().toLocaleDateString('pt-BR')
+        },
+        {
+          id: 'ex_4',
+          programId: 'captacao',
+          programName: 'Captação de Recursos',
+          valor: 60000.00,
+          nome: 'Proposta #81500 - CDB Agro Investidor',
+          fase: 'CONTRATO EM EMISSÃO',
+          dataCadastro: new Date().toLocaleDateString('pt-BR')
+        }
+      ];
+      salvarEstoqueStorage();
+      renderAll();
+    }
+
+    function renderProposalsList() {
+      const tbody = document.getElementById('proposalsListTbody');
+      const countBadge = document.getElementById('countCentralBadge');
+      const sumBadge = document.getElementById('sumCentralBadge');
+
+      tbody.innerHTML = '';
+      countBadge.textContent = centralProposals.length;
+
+      const totalVal = centralProposals.reduce((acc, p) => acc + p.valor, 0);
+      sumBadge.textContent = `Total Central: ${formatBRL(totalVal)}`;
+
+      if (centralProposals.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">
+              Nenhuma proposta cadastrada no estoque da central. Use o formulário acima para incluir.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      centralProposals.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight: 600; color: #1e293b;">
+            ${p.nome}
+            <div style="font-size: 0.72rem; color: #94a3b8;">Cadastrado em: ${p.dataCadastro}</div>
+          </td>
+          <td><span class="tag-program">${p.programName}</span></td>
+          <td>
+            <span class="badge-emotion badge-purple" style="font-size: 0.7rem;">
+              ${p.fase}
+            </span>
+          </td>
+          <td class="numeric" style="font-weight: 700; color: #7c3aed;">
+            ${formatBRL(p.valor)}
+          </td>
+          <td style="text-align: center;">
+            <button 
+              type="button" 
+              class="btn btn-danger" 
+              style="padding: 4px 8px; font-size: 0.7rem;" 
+              onclick="removerPropostaCentral('${p.id}')"
+              title="Excluir do estoque"
+            >
+              ✕
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAnalysis() {
+      // Agregar valores da Central por programa
+      const centralByProgram = {};
+      const countByProgram = {};
+      programConfigs.forEach(p => {
+        centralByProgram[p.id] = 0;
+        countByProgram[p.id] = 0;
+      });
+
+      centralProposals.forEach(p => {
+        if (centralByProgram[p.programId] !== undefined) {
+          centralByProgram[p.programId] += p.valor;
+          countByProgram[p.programId] += 1;
+        }
+      });
+
       const metasTbody = document.getElementById('metasTableBody');
       const directTbody = document.getElementById('direcionamentoTableBody');
-
       metasTbody.innerHTML = '';
       directTbody.innerHTML = '';
 
-      let totalSimRealizado = 0;
+      let totalRealizado = 0;
+      let totalCentral = 0;
+      let totalProjetado = 0;
       let totalMetaPeriodo = 0;
-      let totalMetaAnual = 0;
       let totalQtd = 0;
-      let totalARealizar = 0;
-      let totalPontosGanhosSimulados = 0;
 
-      originalData.forEach(item => {
-        const added = simulationAdditions[item.id] || 0;
-        const simRealizado = item.realizado + added;
-        const simPerformance = (simRealizado / item.metaPeriodo) * 100;
-        const simARealizar = Math.max(0, item.metaPeriodo - simRealizado);
+      let totalValorARealizarInicial = 0;
+      let totalCobertoCentral = 0;
+      let totalSaldoRestanteRua = 0;
+      let totalPontosEngatilhadosCentral = 0;
 
-        // Cálculo proporcional dos pontos a ganhar baseado no progresso
-        let pontosGanhos = 0;
-        if (item.valorARealizar > 0 && added > 0) {
-          const ratio = Math.min(1, added / item.valorARealizar);
-          pontosGanhos = ratio * item.pontosAGanhar;
+      programConfigs.forEach(item => {
+        const centralVal = centralByProgram[item.id] || 0;
+        const projetadoVal = item.realizado + centralVal;
+
+        const perfRealizada = (item.realizado / item.metaPeriodo) * 100;
+        const perfProjetada = (projetadoVal / item.metaPeriodo) * 100;
+
+        // Faltante inicial da planilha
+        const faltanteInicial = item.valorARealizar;
+        
+        // Cobertura do faltante pela Central
+        const cobertoCentral = Math.min(faltanteInicial, centralVal);
+        const saldoRestanteRua = Math.max(0, faltanteInicial - centralVal);
+
+        // Pontos engatilhados pela Central
+        let pontosEngatilhados = 0;
+        if (faltanteInicial > 0 && centralVal > 0) {
+          const ratio = Math.min(1, centralVal / faltanteInicial);
+          pontosEngatilhados = ratio * item.pontosAGanhar;
         }
-        totalPontosGanhosSimulados += pontosGanhos;
+        totalPontosEngatilhadosCentral += pontosEngatilhados;
 
-        const simPontosRestantes = Math.max(0, item.pontosAGanhar - pontosGanhos);
+        const pontosRestantesRua = Math.max(0, item.pontosAGanhar - pontosEngatilhados);
 
-        totalSimRealizado += simRealizado;
+        totalRealizado += item.realizado;
+        totalCentral += centralVal;
+        totalProjetado += projetadoVal;
         totalMetaPeriodo += item.metaPeriodo;
-        totalMetaAnual += item.metaAnual;
         totalQtd += item.qtd;
-        totalARealizar += simARealizar;
 
-        const isComplete = simPerformance >= 100;
-        const progressColor = getProgressColor(simPerformance);
+        totalValorARealizarInicial += faltanteInicial;
+        totalCobertoCentral += cobertoCentral;
+        totalSaldoRestanteRua += saldoRestanteRua;
 
-        // Linha Tabela 1
+        // Emoção projetada com a Central
+        let projEmotion = item.defaultEmotion;
+        let projBadgeClass = item.badgeClass;
+
+        if (perfProjetada >= 100) {
+          projEmotion = '🚀 Coberto p/ Central!';
+          projBadgeClass = 'badge-success';
+        } else if (perfProjetada >= 85) {
+          projEmotion = '🔥 Quase Batida!';
+          projBadgeClass = 'badge-info';
+        } else if (perfProjetada >= 50 && item.performance < 50) {
+          projEmotion = '📈 Forte Recuperação';
+          projBadgeClass = 'badge-warning';
+        }
+
+        const isRealizedComplete = item.performance >= 100;
+        const isProjComplete = perfProjetada >= 100;
+
+        // Linha Tabela 1: Metas da Carteira
         const tr1 = document.createElement('tr');
-        if (isComplete) tr1.classList.add('completed');
+        if (isRealizedComplete || isProjComplete) tr1.classList.add('completed');
         tr1.innerHTML = `
           <td style="font-weight: 600;">${item.name}</td>
           <td>
-            <span class="badge-emotion ${isComplete ? 'badge-success' : item.badgeClass}">
-              ${isComplete ? '🚀 Batida!' : item.emotion}
+            <span class="badge-emotion ${projBadgeClass}">
+              ${projEmotion}
             </span>
           </td>
           <td class="numeric">${item.qtd}</td>
-          <td class="numeric" style="${added > 0 ? 'color: #ea580c; font-weight:700;' : ''}">
-            ${formatBRL(simRealizado)}
-            ${added > 0 ? `<br><small style="color:#16a34a;">(+${formatBRL(added)})</small>` : ''}
+          <td class="numeric">${formatBRL(item.realizado)}</td>
+          <td class="numeric" style="color: #7c3aed; font-weight: 700;">
+            ${centralVal > 0 ? formatBRL(centralVal) : '-'}
+            ${countByProgram[item.id] > 0 ? `<br><small style="color:#6d28d9;">(${countByProgram[item.id]} prop.)</small>` : ''}
+          </td>
+          <td class="numeric" style="color: ${centralVal > 0 ? '#7c3aed' : '#334155'}; font-weight: 700;">
+            ${formatBRL(projetadoVal)}
           </td>
           <td class="numeric">${formatBRL(item.metaPeriodo)}</td>
-          <td class="numeric">${formatBRL(item.metaAnual)}</td>
           <td class="numeric">
             <div class="progress-bar-container">
-              <div class="progress-bar-fill" style="width: ${Math.min(100, simPerformance)}%; background: ${progressColor};"></div>
+              <div class="progress-bar-fill" style="width: ${Math.min(100, perfRealizada)}%; background: ${getProgressColor(perfRealizada)};"></div>
             </div>
-            <strong>${formatPct(simPerformance)}</strong>
-            ${isComplete ? '<span style="color:#16a34a; margin-left: 4px;">✔</span>' : ''}
+            <strong>${formatPct(perfRealizada)}</strong>
+            ${isRealizedComplete ? '<span style="color:#16a34a;">✔</span>' : ''}
+          </td>
+          <td class="numeric" style="color: #7c3aed; font-weight: 800;">
+            ${formatPct(perfProjetada)}
+            ${isProjComplete ? '<span style="color:#16a34a; margin-left: 4px;">🎯</span>' : ''}
           </td>
         `;
         metasTbody.appendChild(tr1);
 
-        // Linha Tabela 2 (Direcionamento)
+        // Linha Tabela 2: Direcionamento para Resultados & Impacto nos Pontos
         const tr2 = document.createElement('tr');
-        if (isComplete) tr2.classList.add('completed');
+        if (saldoRestanteRua === 0) tr2.classList.add('completed');
         tr2.innerHTML = `
           <td style="font-weight: 600;">${item.name}</td>
           <td>
-            <span style="font-size: 0.775rem; font-weight: 700; color: ${isComplete ? '#16a34a' : '#475569'};">
-              ${isComplete ? '✔ 100% Alcançado' : item.prioridade}
+            <span style="font-size: 0.775rem; font-weight: 700; color: ${saldoRestanteRua === 0 ? '#16a34a' : '#475569'};">
+              ${saldoRestanteRua === 0 ? '✔ Coberto / Batida' : item.prioridade}
             </span>
           </td>
-          <td class="numeric"><strong>${formatPct(simPerformance)}</strong></td>
-          <td class="numeric">${simARealizar === 0 ? '-' : formatBRL(simARealizar)}</td>
-          <td class="numeric" style="font-weight: 700; ${simPontosRestantes > 0 ? 'color:#ea580c;' : 'color:#16a34a;'}">
-            ${simPontosRestantes === 0 ? '-' : simPontosRestantes.toFixed(2)}
+          <td class="numeric">${faltanteInicial === 0 ? '-' : formatBRL(faltanteInicial)}</td>
+          <td class="numeric" style="color: #7c3aed; font-weight: 700;">
+            ${cobertoCentral > 0 ? formatBRL(cobertoCentral) : '-'}
+          </td>
+          <td class="numeric" style="font-weight: 700; ${saldoRestanteRua === 0 ? 'color:#16a34a;' : 'color:#ea580c;'}">
+            ${saldoRestanteRua === 0 ? '0,00 (Meta Batida)' : formatBRL(saldoRestanteRua)}
+          </td>
+          <td class="numeric" style="color: #7c3aed; font-weight: 800;">
+            ${pontosEngatilhados > 0 ? `+${pontosEngatilhados.toFixed(2)}` : '-'}
+          </td>
+          <td class="numeric" style="font-weight: 700; ${pontosRestantesRua > 0 ? 'color:#ea580c;' : 'color:#16a34a;'}">
+            ${pontosRestantesRua === 0 ? '-' : pontosRestantesRua.toFixed(2)}
           </td>
         `;
         directTbody.appendChild(tr2);
       });
 
-      // Atualizar totais
+      // Atualizar Rodapés das Tabelas
       document.getElementById('totalQtd').textContent = totalQtd;
-      document.getElementById('totalRealizado').textContent = formatBRL(totalSimRealizado);
+      document.getElementById('totalRealizado').textContent = formatBRL(totalRealizado);
+      document.getElementById('totalCentral').textContent = formatBRL(totalCentral);
+      document.getElementById('totalProjetado').textContent = formatBRL(totalProjetado);
       document.getElementById('totalMetaPeriodo').textContent = formatBRL(totalMetaPeriodo);
-      document.getElementById('totalMetaAnual').textContent = formatBRL(totalMetaAnual);
-      const perfGlobal = (totalSimRealizado / totalMetaPeriodo) * 100;
-      document.getElementById('totalPerformance').textContent = formatPct(perfGlobal);
 
-      document.getElementById('totalValorARealizar').textContent = formatBRL(totalARealizar);
-      const pontosRestantesTotal = Math.max(0, 19.29 - totalPontosGanhosSimulados);
-      document.getElementById('totalPontosAGanhar').textContent = pontosRestantesTotal.toFixed(2);
+      const perfGlobalReal = (totalRealizado / totalMetaPeriodo) * 100;
+      const perfGlobalProj = (totalProjetado / totalMetaPeriodo) * 100;
+      document.getElementById('totalPerformance').textContent = formatPct(perfGlobalReal);
+      document.getElementById('totalProjPerformance').textContent = formatPct(perfGlobalProj);
+
+      document.getElementById('totalValorARealizarInicial').textContent = formatBRL(totalValorARealizarInicial);
+      document.getElementById('totalCobertoCentral').textContent = formatBRL(totalCobertoCentral);
+      document.getElementById('totalSaldoRestanteRua').textContent = formatBRL(totalSaldoRestanteRua);
+      document.getElementById('totalPontosEngatilhadosCentral').textContent = `+${totalPontosEngatilhadosCentral.toFixed(2)}`;
+
+      const totalPontosRestantesRua = Math.max(0, 19.29 - totalPontosEngatilhadosCentral);
+      document.getElementById('totalPontosRestantesRua').textContent = totalPontosRestantesRua.toFixed(2);
+      document.getElementById('badgePontosHeader').textContent = `${totalPontosRestantesRua.toFixed(2)} Pontos a Buscar na Rua`;
 
       // Atualizar Top KPI & Gauge
       const pontuacaoBase = 29.71;
-      const pontuacaoAtualizada = Math.min(49.00, pontuacaoBase + totalPontosGanhosSimulados);
-      const percentualAtualizado = (pontuacaoAtualizada / 49.00) * 100;
+      const pontuacaoProjetada = Math.min(49.00, pontuacaoBase + totalPontosEngatilhadosCentral);
+      const percentualProjetado = (pontuacaoProjetada / 49.00) * 100;
 
-      document.getElementById('headerPointsText').textContent = pontuacaoAtualizada.toFixed(2);
-      document.getElementById('headerPercentText').textContent = formatPct(percentualAtualizado);
-      document.getElementById('headerMissingPointsText').textContent = pontosRestantesTotal.toFixed(2);
-      document.getElementById('circleInnerText').textContent = Math.round(percentualAtualizado) + '%';
+      document.getElementById('headerPointsText').textContent = pontuacaoBase.toFixed(2);
+      document.getElementById('headerPercentText').textContent = '60,63%';
+      document.getElementById('headerProjPercentText').textContent = `c/ Central: ${formatPct(percentualProjetado)}`;
+      document.getElementById('headerProjPointsText').textContent = `${pontuacaoProjetada.toFixed(2)} / 49`;
+      document.getElementById('headerMissingPointsText').textContent = `Faltam: ${totalPontosRestantesRua.toFixed(2)} pts`;
 
-      // Atualizar círculo SVG
+      document.getElementById('headerCentralVolumeText').textContent = formatBRL(totalCentral);
+      document.getElementById('headerCentralCountText').textContent = `${centralProposals.length} propostas cadastradas`;
+
+      // Círculo SVG de progresso
       const circumference = 188.5;
-      const offset = circumference - (percentualAtualizado / 100) * circumference;
+      const offset = circumference - (percentualProjetado / 100) * circumference;
       const circleBar = document.getElementById('circleBar');
       circleBar.style.strokeDashoffset = Math.max(0, offset);
+      document.getElementById('circleInnerText').textContent = Math.round(percentualProjetado) + '%';
 
-      if (percentualAtualizado >= 90) {
+      if (percentualProjetado >= 90) {
         circleBar.style.stroke = '#16a34a';
-      } else if (percentualAtualizado >= 75) {
-        circleBar.style.stroke = '#0284c7';
+      } else if (percentualProjetado >= 75) {
+        circleBar.style.stroke = '#7c3aed';
       } else {
         circleBar.style.stroke = '#991b1b';
       }
 
-      // Atualizar Banner Emocional
-      updateEmotionBanner(percentualAtualizado, pontosRestantesTotal, totalPontosGanhosSimulados);
+      // Atualizar Banner Emocional com base na composição
+      updateEmotionBanner(percentualProjetado, pontuacaoProjetada, totalPontosEngatilhadosCentral, totalPontosRestantesRua);
     }
 
-    function updateEmotionBanner(percentual, pontosRestantes, pontosGanhos) {
+    function updateEmotionBanner(pctProj, pontosProj, pontosEngatilhados, pontosRestantes) {
       const emojiEl = document.getElementById('emotionEmoji');
       const titleEl = document.getElementById('emotionTitle');
       const descEl = document.getElementById('emotionDesc');
 
-      if (pontosGanhos > 0) {
-        emojiEl.textContent = '🎯';
-        titleEl.textContent = `Simulação Ativa: +${pontosGanhos.toFixed(2)} pontos adicionados!`;
-        descEl.innerHTML = `Nova pontuação projetada: <strong>${(29.71 + pontosGanhos).toFixed(2)} / 49,00</strong>. Restam apenas <strong>${pontosRestantes.toFixed(2)} pts</strong>.`;
-      } else if (percentual >= 90) {
-        emojiEl.textContent = '🔥';
-        titleEl.textContent = 'Reta Final! Dimensão Contratar quase no teto máximo';
-        descEl.innerHTML = `Faltam apenas <strong>${pontosRestantes.toFixed(2)} pontos</strong> para atingir os 49,00 pontos.`;
+      if (pontosEngatilhados > 0) {
+        if (pctProj >= 95) {
+          emojiEl.textContent = '🚀';
+          titleEl.textContent = `Sensacional! A Central engatilha quase 100% da Dimensão Contratar!`;
+          descEl.innerHTML = `O estoque na Central garante <strong>+${pontosEngatilhados.toFixed(2)} pontos</strong>, elevando a carteira para <strong>${pontosProj.toFixed(2)} de 49,00 pontos (${pctProj.toFixed(1)}%)</strong>. Restam apenas ${pontosRestantes.toFixed(2)} pts na rua.`;
+        } else if (pctProj >= 80) {
+          emojiEl.textContent = '🎯';
+          titleEl.textContent = `Ótima Cobertura: ${pontosProj.toFixed(2)} pontos projetados com a Central!`;
+          descEl.innerHTML = `As propostas na esteira da Central adicionam <strong>+${pontosEngatilhados.toFixed(2)} pontos</strong> à pontuação da agência. Foco em acompanhar os pareceres e contratar!`;
+        } else {
+          emojiEl.textContent = '📦';
+          titleEl.textContent = `Pipeline Ativo: +${pontosEngatilhados.toFixed(2)} pontos em análise na Central`;
+          descEl.innerHTML = `A pontuação sobe de 29,71 para <strong>${pontosProj.toFixed(2)} pontos</strong>. Ainda faltam <strong>${pontosRestantes.toFixed(2)} pontos</strong> para o teto da carteira.`;
+        }
       } else {
         emojiEl.textContent = '⚡';
-        titleEl.textContent = `Aceleração Necessária: Faltam ${pontosRestantes.toFixed(2)} pontos!`;
-        descEl.innerHTML = `Foco prioritário na <strong>FNE Meta 2</strong> (maior conversão: 9,00 pontos) e liquidar o resíduo de R$ 59,6k na <strong>Captação</strong>.`;
+        titleEl.textContent = 'Aceleração Necessária: Faltam 19,29 pontos!';
+        descEl.innerHTML = 'Foco prioritário na <strong>FNE Meta 2</strong> (maior conversão em pontos) e fechar o resíduo de R$ 59,6 mil na <strong>Captação</strong>. Cadastre acima as propostas enviadas à Central.';
       }
     }
 
-    function buildSimulator() {
-      const grid = document.getElementById('simInputsGrid');
-      grid.innerHTML = '';
-
-      originalData.forEach(item => {
-        if (item.valorARealizar <= 0) return; // Meta já batida
-
-        const card = document.createElement('div');
-        card.className = 'sim-card';
-        card.innerHTML = `
-          <div class="sim-card-header" title="${item.name}">${item.shortName}</div>
-          <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 4px;">
-            Falta: <strong>${formatBRL(item.valorARealizar)}</strong> &bull; Vale <strong>${item.pontosAGanhar} pts</strong>
-          </div>
-          <div class="sim-input-row">
-            <label>R$</label>
-            <input 
-              type="number" 
-              class="sim-input" 
-              placeholder="0,00" 
-              min="0" 
-              step="5000"
-              value="${simulationAdditions[item.id] || ''}"
-              oninput="handleSimChange('${item.id}', this.value)"
-            >
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+    function renderAll() {
+      renderProposalsList();
+      renderAnalysis();
     }
 
-    function handleSimChange(id, value) {
-      const num = parseFloat(value) || 0;
-      simulationAdditions[id] = Math.max(0, num);
-      renderTables();
-    }
-
-    function toggleSimulator() {
-      const panel = document.getElementById('simulatorSection');
-      if (panel.style.display === 'none') {
-        panel.style.display = 'block';
-        panel.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        panel.style.display = 'none';
-      }
-    }
-
-    function resetSimulation() {
-      simulationAdditions = {
-        meta2: 0,
-        meta3: 0,
-        meta1: 0,
-        fundos: 0,
-        captacao: 0,
-        desembolso: 0
-      };
-      buildSimulator();
-      renderTables();
-    }
-
-    // Inicialização
-    buildSimulator();
-    renderTables();
+    // Inicialização ao carregar página
+    carregarEstoqueStorage();
+    renderAll();
   </script>
 </body>
 </html>
