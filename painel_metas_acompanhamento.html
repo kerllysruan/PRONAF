@@ -13,7 +13,7 @@
       --border-hover: #cbd5e1;
       
       --text-main: #0f172a;
-      --text-secondary: #475569;
+      --text-secondary: #334155;
       --text-muted: #64748b;
       
       /* BNB Orange Accent */
@@ -41,11 +41,10 @@
       --danger-light: #fef2f2;
       --danger-border: #fecaca;
 
-      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
       --radius-sm: 6px;
       --radius-md: 10px;
-      --radius-lg: 14px;
+      --radius-lg: 12px;
     }
 
     * {
@@ -55,64 +54,67 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
+    html, body {
+      overflow-x: hidden; /* Elimina rolagem horizontal na página */
+      width: 100%;
+    }
+
     body {
       background-color: var(--bg-body);
       color: var(--text-main);
-      padding: 24px;
-      line-height: 1.5;
+      padding: 14px 18px;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1400px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
     }
 
-    /* ─── Top Bar Header ─── */
+    /* ─── Top Bar Header Compacto ─── */
     .header-card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-subtle);
-      padding: 22px 28px;
+      padding: 16px 20px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
     }
 
     .title-group h1 {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #0f172a;
       text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .title-group p {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-top: 2px;
     }
 
     .kpi-container {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     .kpi-item {
       text-align: right;
-      padding: 4px 10px;
+      padding: 2px 10px;
       border-right: 1px solid var(--border-subtle);
     }
 
@@ -122,19 +124,20 @@
     }
 
     .kpi-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .kpi-value {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
     .kpi-value.highlight-orange { color: var(--brand-orange); }
@@ -145,24 +148,24 @@
     .circle-progress-wrapper {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .progress-circle {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 58px;
+      height: 58px;
     }
 
     .progress-circle svg {
       transform: rotate(-90deg);
-      width: 68px;
-      height: 68px;
+      width: 58px;
+      height: 58px;
     }
 
     .progress-circle circle {
       fill: none;
-      stroke-width: 6.5;
+      stroke-width: 6;
       stroke-linecap: round;
     }
 
@@ -182,7 +185,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -192,57 +195,55 @@
       background: linear-gradient(135deg, #ffffff 0%, #fff7ed 60%, #eff6ff 100%);
       border: 1px solid var(--brand-orange-border);
       border-radius: var(--radius-md);
-      padding: 16px 22px;
-      margin-bottom: 24px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .emotion-badge {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .emotion-icon {
-      font-size: 2.1rem;
+      font-size: 1.8rem;
       line-height: 1;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
     }
 
     .emotion-title {
-      font-size: 1.02rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: #9a3412;
     }
 
     .emotion-desc {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: #334155;
-      margin-top: 2px;
     }
 
     .btn-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
+      gap: 5px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.825rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.2s;
+      transition: all 0.15s;
     }
 
     .btn-outline {
@@ -255,15 +256,6 @@
       background: #f8fafc;
       border-color: var(--border-hover);
       color: #0f172a;
-    }
-
-    .btn-orange {
-      background: var(--brand-orange);
-      color: #ffffff;
-    }
-
-    .btn-orange:hover {
-      background: var(--brand-orange-hover);
     }
 
     .btn-blue {
@@ -290,8 +282,8 @@
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-subtle);
-      padding: 22px 24px;
-      margin-bottom: 24px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -299,13 +291,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: #0f172a;
       display: flex;
@@ -314,34 +306,33 @@
     }
 
     .section-subtitle {
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    /* ─── Formulário Limpo de Inclusão com Máscara em Reais ─── */
+    /* ─── Formulário Limpo de Inclusão ─── */
     .central-form-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: 2.2fr 1.4fr 1.4fr 1.2fr auto;
-      gap: 12px;
+      grid-template-columns: 2.2fr 1.3fr 1.3fr 1.2fr auto;
+      gap: 10px;
       align-items: flex-end;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 980px) {
       .form-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 580px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -350,15 +341,15 @@
     .form-field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .form-field label {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #475569;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .input-currency-wrapper {
@@ -370,7 +361,7 @@
     .currency-symbol {
       position: absolute;
       left: 10px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #64748b;
       pointer-events: none;
@@ -378,28 +369,28 @@
 
     .form-input {
       width: 100%;
-      padding: 9px 12px;
+      padding: 7px 10px;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #0f172a;
       background: #ffffff;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
 
     .form-input.with-currency {
-      padding-left: 36px;
+      padding-left: 32px;
       font-variant-numeric: tabular-nums;
       text-align: right;
     }
 
     .form-select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 7px 10px;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #0f172a;
       background: #ffffff;
@@ -409,32 +400,30 @@
     .form-input:focus, .form-select:focus {
       outline: none;
       border-color: var(--brand-orange);
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
     }
 
     /* ─── Tabela de Propostas da Central ─── */
     .proposals-table-wrapper {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      overflow: hidden;
-      max-height: 250px;
+      max-height: 180px;
       overflow-y: auto;
     }
 
     .proposals-list-table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
+      table-layout: fixed;
     }
 
     .proposals-list-table th {
       background: #f1f5f9;
       color: #475569;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 10px 14px;
+      padding: 7px 10px;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
@@ -442,10 +431,13 @@
     }
 
     .proposals-list-table td {
-      padding: 10px 14px;
-      font-size: 0.825rem;
+      padding: 7px 10px;
+      font-size: 0.78rem;
       border-bottom: 1px solid var(--border-subtle);
       color: #334155;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .proposals-list-table tr:hover {
@@ -454,70 +446,76 @@
 
     .tag-program {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 4px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: #eff6ff;
       color: #1e40af;
       border: 1px solid #dbeafe;
     }
 
-    /* ─── Cards & Tabelas Principais ─── */
+    /* ─── Cards & Tabelas Principais (Totalmente Fluido Sem Rolagem Horizontal) ─── */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+      width: 100%;
     }
 
     .card-header {
-      padding: 16px 22px;
+      padding: 12px 18px;
       background: #ffffff;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card-header h2 {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #1e293b;
       text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
+    /* O container da tabela ocupa 100% sem overflow horizontal */
     .table-responsive {
-      overflow-x: auto;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
+      table-layout: fixed; /* Força enquadramento exato nas colunas */
     }
 
     thead th {
-      background: #ea580c; /* Laranja BNB elegante */
+      background: #ea580c;
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 12px 14px;
-      white-space: nowrap;
+      letter-spacing: 0.02em;
+      padding: 9px 6px;
+      vertical-align: middle;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     thead th.th-pipeline {
-      background: #1e3a8a; /* Azul institucional escuro para a Esteira Central */
+      background: #1e3a8a;
     }
 
     thead th.numeric {
@@ -525,16 +523,18 @@
     }
 
     tbody td {
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 7px 6px;
+      font-size: 0.78rem;
       border-bottom: 1px solid var(--border-subtle);
       color: #334155;
-      white-space: nowrap;
+      vertical-align: middle;
+      line-height: 1.25;
     }
 
     tbody td.numeric {
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     tbody tr:hover {
@@ -546,9 +546,9 @@
     }
 
     tfoot td {
-      padding: 14px;
+      padding: 9px 6px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       background: #f8fafc;
       border-top: 2px solid var(--border-subtle);
       color: #0f172a;
@@ -557,39 +557,68 @@
     tfoot td.numeric {
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    /* ─── Badges & Status Emoção ─── */
+    /* Nomes de Programas em Duas Linhas Limpas */
+    .prog-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.2;
+    }
+
+    .prog-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.79rem;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .prog-sub {
+      font-size: 0.68rem;
+      color: #64748b;
+      white-space: normal;
+    }
+
+    /* Badges Compactos */
     .badge-emotion {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 3px;
+      padding: 2px 6px;
       border-radius: 9999px;
-      font-size: 0.725rem;
+      font-size: 0.68rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .badge-critical { background: var(--danger-light); color: var(--danger-red); border: 1px solid var(--danger-border); }
     .badge-warning  { background: var(--warning-light); color: var(--warning-amber); border: 1px solid var(--warning-border); }
     .badge-info     { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .badge-success  { background: var(--success-light); color: var(--success-green); border: 1px solid var(--success-border); }
-    .badge-pipeline { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+    /* Barra de Progresso Verticalizada / Compacta */
+    .perf-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
 
     .progress-bar-container {
-      width: 80px;
-      height: 7px;
+      width: 100%;
+      max-width: 65px;
+      height: 4px;
       background: #e2e8f0;
-      border-radius: 4px;
+      border-radius: 2px;
       overflow: hidden;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 6px;
     }
 
     .progress-bar-fill {
       height: 100%;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     /* ─── Print ─── */
@@ -616,7 +645,7 @@
     <header class="header-card">
       <div class="title-group">
         <h1>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
           </svg>
           Dimensão Contratar &amp; Pipeline Central
@@ -630,12 +659,12 @@
           <div class="kpi-item">
             <div class="kpi-label">Perf. Realizada</div>
             <div class="kpi-value highlight-orange" id="headerPercentText">60,63%</div>
-            <div style="font-size: 0.72rem; color: #1d4ed8; font-weight: 700;" id="headerProjPercentText">c/ Central: 60,63%</div>
+            <div style="font-size: 0.68rem; color: #1d4ed8; font-weight: 700;" id="headerProjPercentText">c/ Central: 60,63%</div>
           </div>
           <div class="progress-circle">
             <svg>
-              <circle class="bg-circle" cx="34" cy="34" r="28"></circle>
-              <circle class="bar-circle" id="circleBar" cx="34" cy="34" r="28"></circle>
+              <circle class="bg-circle" cx="29" cy="29" r="23"></circle>
+              <circle class="bar-circle" id="circleBar" cx="29" cy="29" r="23" style="stroke-dasharray: 144.5; stroke-dashoffset: 56.9;"></circle>
             </svg>
             <div class="circle-inner-text" id="circleInnerText">61%</div>
           </div>
@@ -644,19 +673,19 @@
         <div class="kpi-item">
           <div class="kpi-label">Pontos Realizados</div>
           <div class="kpi-value" id="headerPointsText">29,71</div>
-          <div style="font-size: 0.72rem; color: #64748b;">Máx: 49,00 pts</div>
+          <div style="font-size: 0.68rem; color: #64748b;">Máx: 49,00 pts</div>
         </div>
 
         <div class="kpi-item">
-          <div class="kpi-label">Estoque na Central</div>
+          <div class="kpi-label">Estoque Central</div>
           <div class="kpi-value highlight-blue" id="headerCentralVolumeText">R$ 0,00</div>
-          <div style="font-size: 0.72rem; color: #1d4ed8; font-weight: 700;" id="headerCentralCountText">0 propostas</div>
+          <div style="font-size: 0.68rem; color: #1d4ed8; font-weight: 700;" id="headerCentralCountText">0 propostas</div>
         </div>
 
         <div class="kpi-item">
           <div class="kpi-label">Pontuação Projetada</div>
           <div class="kpi-value highlight-green" id="headerProjPointsText">29,71</div>
-          <div style="font-size: 0.72rem; color: #ea580c; font-weight: 700;" id="headerMissingPointsText">Faltam: 19,29 pts</div>
+          <div style="font-size: 0.68rem; color: #ea580c; font-weight: 700;" id="headerMissingPointsText">Faltam: 19,29 pts</div>
         </div>
       </div>
     </header>
@@ -675,7 +704,7 @@
 
       <div class="btn-actions">
         <button class="btn btn-outline" onclick="window.print()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
@@ -683,12 +712,12 @@
           Imprimir / PDF
         </button>
         <button class="btn btn-blue" onclick="carregarExemplosPropostas()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Carregar Propostas Exemplo
+          Carregar Exemplos
         </button>
       </div>
     </section>
@@ -698,7 +727,7 @@
       <div class="section-header">
         <div>
           <div class="section-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.5">
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
             </svg>
@@ -708,7 +737,7 @@
             Informe o valor em reais (R$) e vincule ao programa de crédito correspondente para compor a análise.
           </div>
         </div>
-        <button class="btn btn-outline" id="btnClearAllCentral" style="font-size: 0.75rem;" onclick="limparTodoEstoque()">
+        <button class="btn btn-outline" id="btnClearAllCentral" style="font-size: 0.72rem;" onclick="limparTodoEstoque()">
           🗑 Limpar Estoque Central
         </button>
       </div>
@@ -767,8 +796,8 @@
           </div>
 
           <div>
-            <button type="submit" class="btn btn-blue" style="width: 100%; height: 38px;">
-              ➕ Incluir Proposta
+            <button type="submit" class="btn btn-blue" style="width: 100%; height: 33px;">
+              ➕ Incluir
             </button>
           </div>
         </div>
@@ -776,11 +805,11 @@
 
       <!-- Lista de Propostas Cadastradas no Estoque -->
       <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span style="font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 0.74rem; font-weight: 700; color: #475569; text-transform: uppercase;">
             Propostas Cadastradas na Esteira (<span id="countCentralBadge">0</span>)
           </span>
-          <span style="font-size: 0.825rem; font-weight: 800; color: #1d4ed8;" id="sumCentralBadge">
+          <span style="font-size: 0.78rem; font-weight: 800; color: #1d4ed8;" id="sumCentralBadge">
             Total em Carteira: R$ 0,00
           </span>
         </div>
@@ -789,16 +818,16 @@
           <table class="proposals-list-table">
             <thead>
               <tr>
-                <th>Proposta / Beneficiário</th>
-                <th>Programa de Crédito</th>
-                <th>Fase / Central</th>
-                <th class="numeric">Valor da Proposta (R$)</th>
-                <th style="text-align: center; width: 60px;">Ação</th>
+                <th style="width: 32%;">Proposta / Beneficiário</th>
+                <th style="width: 26%;">Programa de Crédito</th>
+                <th style="width: 20%;">Fase / Central</th>
+                <th class="numeric" style="width: 16%;">Valor (R$)</th>
+                <th style="text-align: center; width: 6%;">Ação</th>
               </tr>
             </thead>
             <tbody id="proposalsListTbody">
               <tr>
-                <td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">
+                <td colspan="5" style="text-align: center; color: #94a3b8; padding: 14px;">
                   Nenhuma proposta cadastrada no estoque da central. Use o formulário acima para incluir.
                 </td>
               </tr>
@@ -808,32 +837,32 @@
       </div>
     </section>
 
-    <!-- Table 1: Metas da Carteira Integrada com a Central -->
+    <!-- Table 1: Metas da Carteira Integrada com a Central (ENQUADRADA EM 100% SEM ROLAGEM) -->
     <div class="card">
       <div class="card-header">
         <h2>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
             <line x1="18" y1="20" x2="18" y2="10"></line>
             <line x1="12" y1="20" x2="12" y2="4"></line>
             <line x1="6" y1="20" x2="6" y2="14"></line>
           </svg>
           Indicador: Metas da Carteira + Composição com Central
         </h2>
-        <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Posição Realizada + Esteira Central</span>
+        <span style="font-size: 0.72rem; color: #64748b; font-weight: 600;">Posição Realizada + Esteira Central</span>
       </div>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Variável / Programa de Crédito</th>
-              <th>Status / Emoção</th>
-              <th class="numeric">Qtd Realiz.</th>
-              <th class="numeric">Valor Realizado (R$) (a)</th>
-              <th class="numeric th-pipeline">Estoque Central (R$) (b)</th>
-              <th class="numeric th-pipeline">Projetado (R$) (a+b)</th>
-              <th class="numeric">Meta Período (R$) (c)</th>
-              <th class="numeric">Perf. Realizada (%) (a/c)</th>
-              <th class="numeric th-pipeline">Perf. Projetada (%)</th>
+              <th style="width: 17%;">Variável / Programa</th>
+              <th style="width: 9%; text-align: center;">Status</th>
+              <th class="numeric" style="width: 4%;">Qtd</th>
+              <th class="numeric" style="width: 11%;">Realizado (a)</th>
+              <th class="numeric th-pipeline" style="width: 11%;">Central (b)</th>
+              <th class="numeric th-pipeline" style="width: 11%;">Projetado (a+b)</th>
+              <th class="numeric" style="width: 11%;">Meta Período (c)</th>
+              <th class="numeric" style="width: 13%;">Perf. Realiz. (a/c)</th>
+              <th class="numeric th-pipeline" style="width: 13%;">Perf. Proj. ((a+b)/c)</th>
             </tr>
           </thead>
           <tbody id="metasTableBody">
@@ -855,29 +884,29 @@
       </div>
     </div>
 
-    <!-- Table 2: Direcionamento para Resultados & Cobertura do Faltante pela Central -->
+    <!-- Table 2: Direcionamento para Resultados & Cobertura do Faltante pela Central (ENQUADRADA EM 100%) -->
     <div class="card">
       <div class="card-header">
         <h2>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 14 14"></polyline>
           </svg>
           Direcionamento para Resultados &bull; Impacto da Central nos Pontos
         </h2>
-        <span style="font-size: 0.775rem; color: #ea580c; font-weight: 700;" id="badgePontosHeader">19,29 Pontos Disponíveis</span>
+        <span style="font-size: 0.72rem; color: #ea580c; font-weight: 700;" id="badgePontosHeader">19,29 Pontos Disponíveis</span>
       </div>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Variável / Programa</th>
-              <th>Prioridade / Eficiência</th>
-              <th class="numeric">Valor a Realizar Inicial (R$)</th>
-              <th class="numeric th-pipeline">Coberto p/ Central (R$)</th>
-              <th class="numeric">Saldo Restante na Rua (R$)</th>
-              <th class="numeric th-pipeline">Pontos Engatilhados (Central)</th>
-              <th class="numeric">Pontos a Buscar na Rua</th>
+              <th style="width: 22%;">Variável / Programa</th>
+              <th style="width: 16%;">Prioridade / Eficiência</th>
+              <th class="numeric" style="width: 13%;">Faltante Inicial</th>
+              <th class="numeric th-pipeline" style="width: 13%;">Coberto Central</th>
+              <th class="numeric" style="width: 13%;">Saldo na Rua</th>
+              <th class="numeric th-pipeline" style="width: 11.5%;">Pts Central</th>
+              <th class="numeric" style="width: 11.5%;">Pts a Buscar</th>
             </tr>
           </thead>
           <tbody id="direcionamentoTableBody">
@@ -889,8 +918,8 @@
               <td class="numeric" id="totalValorARealizarInicial">R$ 4.083.466,83</td>
               <td class="numeric" style="color: #1d4ed8;" id="totalCobertoCentral">R$ 0,00</td>
               <td class="numeric" id="totalSaldoRestanteRua">R$ 4.083.466,83</td>
-              <td class="numeric" style="color: #1d4ed8; font-size: 1.05rem;" id="totalPontosEngatilhadosCentral">+0,00</td>
-              <td class="numeric" style="color: #ea580c; font-size: 1.05rem;" id="totalPontosRestantesRua">19,29</td>
+              <td class="numeric" style="color: #1d4ed8; font-size: 0.95rem;" id="totalPontosEngatilhadosCentral">+0,00</td>
+              <td class="numeric" style="color: #ea580c; font-size: 0.95rem;" id="totalPontosRestantesRua">19,29</td>
             </tr>
           </tfoot>
         </table>
@@ -900,11 +929,12 @@
   </div>
 
   <script>
-    // Definição dos Programas de Crédito e Dados Oficiais das Metas
+    // Definição dos Programas de Crédito com Nomes Estruturados para Layout Compacto
     const programConfigs = [
       {
         id: 'meta2',
-        name: 'FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor',
+        title: 'FNE Meta 2',
+        sub: 'FNE Cada Vez Melhor',
         shortName: 'FNE Meta 2 (Cada Vez Melhor)',
         qtd: 2,
         realizado: 80172.00,
@@ -913,13 +943,14 @@
         performance: 7.16,
         valorARealizar: 1040059.56,
         pontosAGanhar: 9.00,
-        prioridade: 'Máxima (R$ 115k / ponto)',
+        prioridade: 'Máxima (R$ 115k/pt)',
         badgeClass: 'badge-critical',
         defaultEmotion: '🥶 Crítico'
       },
       {
         id: 'meta3',
-        name: 'FNE CONTRATAÇÃO META 3 - Portes: Mini, Micro e Pequeno',
+        title: 'FNE Meta 3',
+        sub: 'Mini, Micro e Pequeno',
         shortName: 'FNE Meta 3 (Mini/Micro/Pequeno)',
         qtd: 5,
         realizado: 1012266.00,
@@ -928,13 +959,14 @@
         performance: 39.05,
         valorARealizar: 1579640.04,
         pontosAGanhar: 5.49,
-        prioridade: 'Alta (R$ 287k / ponto)',
+        prioridade: 'Alta (R$ 287k/pt)',
         badgeClass: 'badge-critical',
-        defaultEmotion: '😰 Preocupante'
+        defaultEmotion: '😰 Alerta'
       },
       {
         id: 'meta1',
-        name: 'FNE CONTRATAÇÃO META 1 - PRONAF (Exceto Agroamigo)',
+        title: 'FNE Meta 1',
+        sub: 'PRONAF (Exceto Agroamigo)',
         shortName: 'FNE Meta 1 (PRONAF)',
         qtd: 31,
         realizado: 1692841.00,
@@ -943,13 +975,14 @@
         performance: 61.73,
         valorARealizar: 1049689.00,
         pontosAGanhar: 3.44,
-        prioridade: 'Média (R$ 305k / ponto)',
+        prioridade: 'Média (R$ 305k/pt)',
         badgeClass: 'badge-warning',
-        defaultEmotion: '😐 Atenção'
+        defaultEmotion: '😐 Regular'
       },
       {
         id: 'fundos',
-        name: 'FUNDOS DE INVESTIMENTOS',
+        title: 'Fundos de Investimentos',
+        sub: 'Carteira de Fundos',
         shortName: 'Fundos de Investimentos',
         qtd: 144,
         realizado: 1739745.00,
@@ -958,13 +991,14 @@
         performance: 80.76,
         valorARealizar: 414411.95,
         pontosAGanhar: 0.96,
-        prioridade: 'Baixa (R$ 431k / ponto)',
+        prioridade: 'Baixa (R$ 431k/pt)',
         badgeClass: 'badge-info',
-        defaultEmotion: '😊 No Caminho'
+        defaultEmotion: '😊 Bom'
       },
       {
         id: 'captacao',
-        name: 'CAPTAÇÃO DE RECURSOS',
+        title: 'Captação de Recursos',
+        sub: 'Depósitos e CDB',
         shortName: 'Captação de Recursos',
         qtd: 82,
         realizado: 541135.00,
@@ -979,7 +1013,8 @@
       },
       {
         id: 'desembolso',
-        name: 'FNE DESEMBOLSO',
+        title: 'FNE Desembolso',
+        sub: 'Liberações Totais',
         shortName: 'FNE Desembolso',
         qtd: 201,
         realizado: 7532537.00,
@@ -1019,7 +1054,6 @@
 
     function parseBRLString(str) {
       if (!str) return 0;
-      // Remove tudo que não for dígito
       const cleanDigits = str.toString().replace(/\D/g, '');
       if (!cleanDigits) return 0;
       return parseFloat(cleanDigits) / 100;
@@ -1042,7 +1076,6 @@
         if (saved) {
           centralProposals = JSON.parse(saved);
         } else {
-          // Migração da v1 se existir
           const v1 = localStorage.getItem('pronaf_painel_estoque_central_v1');
           if (v1) {
             centralProposals = JSON.parse(v1);
@@ -1099,7 +1132,6 @@
       centralProposals.unshift(novaProposta);
       salvarEstoqueStorage();
 
-      // Limpar formulário de forma segura
       inputValorEl.value = '';
       inputNome.value = '';
 
@@ -1178,7 +1210,7 @@
       if (centralProposals.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">
+            <td colspan="5" style="text-align: center; color: #94a3b8; padding: 14px;">
               Nenhuma proposta cadastrada no estoque da central. Use o formulário acima para incluir.
             </td>
           </tr>
@@ -1189,13 +1221,13 @@
       centralProposals.forEach(p => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td style="font-weight: 600; color: #0f172a;">
+          <td style="font-weight: 600; color: #0f172a;" title="${p.nome}">
             ${p.nome}
-            <div style="font-size: 0.72rem; color: #94a3b8;">Cadastrado em: ${p.dataCadastro}</div>
+            <div style="font-size: 0.68rem; color: #94a3b8;">${p.dataCadastro}</div>
           </td>
-          <td><span class="tag-program">${p.programName}</span></td>
+          <td title="${p.programName}"><span class="tag-program">${p.programName}</span></td>
           <td>
-            <span class="badge-emotion badge-info" style="font-size: 0.7rem;">
+            <span class="badge-emotion badge-info" style="font-size: 0.68rem;">
               ${p.fase}
             </span>
           </td>
@@ -1206,7 +1238,7 @@
             <button 
               type="button" 
               class="btn btn-danger" 
-              style="padding: 4px 8px; font-size: 0.7rem;" 
+              style="padding: 2px 6px; font-size: 0.68rem;" 
               onclick="removerPropostaCentral('${p.id}')"
               title="Excluir do estoque"
             >
@@ -1219,7 +1251,6 @@
     }
 
     function renderAnalysis() {
-      // Agregar valores da Central por programa
       const centralByProgram = {};
       const countByProgram = {};
       programConfigs.forEach(p => {
@@ -1257,14 +1288,10 @@
         const perfRealizada = (item.realizado / item.metaPeriodo) * 100;
         const perfProjetada = (projetadoVal / item.metaPeriodo) * 100;
 
-        // Faltante inicial da planilha
         const faltanteInicial = item.valorARealizar;
-        
-        // Cobertura do faltante pela Central
         const cobertoCentral = Math.min(faltanteInicial, centralVal);
         const saldoRestanteRua = Math.max(0, faltanteInicial - centralVal);
 
-        // Pontos engatilhados pela Central
         let pontosEngatilhados = 0;
         if (faltanteInicial > 0 && centralVal > 0) {
           const ratio = Math.min(1, centralVal / faltanteInicial);
@@ -1284,18 +1311,17 @@
         totalCobertoCentral += cobertoCentral;
         totalSaldoRestanteRua += saldoRestanteRua;
 
-        // Emoção projetada com a Central
         let projEmotion = item.defaultEmotion;
         let projBadgeClass = item.badgeClass;
 
         if (perfProjetada >= 100) {
-          projEmotion = '🚀 Coberto p/ Central!';
+          projEmotion = '🚀 Batida Central!';
           projBadgeClass = 'badge-success';
         } else if (perfProjetada >= 85) {
-          projEmotion = '🔥 Quase Batida!';
+          projEmotion = '🔥 Quase Lá!';
           projBadgeClass = 'badge-info';
         } else if (perfProjetada >= 50 && item.performance < 50) {
-          projEmotion = '📈 Forte Recuperação';
+          projEmotion = '📈 Recuperando';
           projBadgeClass = 'badge-warning';
         }
 
@@ -1306,8 +1332,13 @@
         const tr1 = document.createElement('tr');
         if (isRealizedComplete || isProjComplete) tr1.classList.add('completed');
         tr1.innerHTML = `
-          <td style="font-weight: 600;">${item.name}</td>
           <td>
+            <div class="prog-cell">
+              <span class="prog-title">${item.title}</span>
+              <span class="prog-sub">${item.sub}</span>
+            </div>
+          </td>
+          <td style="text-align: center;">
             <span class="badge-emotion ${projBadgeClass}">
               ${projEmotion}
             </span>
@@ -1316,22 +1347,27 @@
           <td class="numeric">${formatBRL(item.realizado)}</td>
           <td class="numeric" style="color: #1d4ed8; font-weight: 700;">
             ${centralVal > 0 ? formatBRL(centralVal) : '-'}
-            ${countByProgram[item.id] > 0 ? `<br><small style="color:#2563eb;">(${countByProgram[item.id]} prop.)</small>` : ''}
+            ${countByProgram[item.id] > 0 ? `<div style="font-size:0.65rem; color:#2563eb;">(${countByProgram[item.id]} prop.)</div>` : ''}
           </td>
           <td class="numeric" style="color: ${centralVal > 0 ? '#1d4ed8' : '#334155'}; font-weight: 700;">
             ${formatBRL(projetadoVal)}
           </td>
           <td class="numeric">${formatBRL(item.metaPeriodo)}</td>
           <td class="numeric">
-            <div class="progress-bar-container">
-              <div class="progress-bar-fill" style="width: ${Math.min(100, perfRealizada)}%; background: ${getProgressColor(perfRealizada)};"></div>
+            <div class="perf-cell">
+              <span><strong>${formatPct(perfRealizada)}</strong> ${isRealizedComplete ? '<span style="color:#15803d;">✔</span>' : ''}</span>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: ${Math.min(100, perfRealizada)}%; background: ${getProgressColor(perfRealizada)};"></div>
+              </div>
             </div>
-            <strong>${formatPct(perfRealizada)}</strong>
-            ${isRealizedComplete ? '<span style="color:#15803d; margin-left: 2px;">✔</span>' : ''}
           </td>
           <td class="numeric" style="color: #1d4ed8; font-weight: 800;">
-            ${formatPct(perfProjetada)}
-            ${isProjComplete ? '<span style="color:#15803d; margin-left: 4px;">🎯</span>' : ''}
+            <div class="perf-cell">
+              <span>${formatPct(perfProjetada)} ${isProjComplete ? '<span style="color:#15803d;">🎯</span>' : ''}</span>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: ${Math.min(100, perfProjetada)}%; background: ${getProgressColor(perfProjetada)};"></div>
+              </div>
+            </div>
           </td>
         `;
         metasTbody.appendChild(tr1);
@@ -1340,10 +1376,15 @@
         const tr2 = document.createElement('tr');
         if (saldoRestanteRua === 0) tr2.classList.add('completed');
         tr2.innerHTML = `
-          <td style="font-weight: 600;">${item.name}</td>
           <td>
-            <span style="font-size: 0.775rem; font-weight: 700; color: ${saldoRestanteRua === 0 ? '#15803d' : '#475569'};">
-              ${saldoRestanteRua === 0 ? '✔ Coberto / Batida' : item.prioridade}
+            <div class="prog-cell">
+              <span class="prog-title">${item.title}</span>
+              <span class="prog-sub">${item.sub}</span>
+            </div>
+          </td>
+          <td>
+            <span style="font-size: 0.72rem; font-weight: 700; color: ${saldoRestanteRua === 0 ? '#15803d' : '#475569'};">
+              ${saldoRestanteRua === 0 ? '✔ Coberto' : item.prioridade}
             </span>
           </td>
           <td class="numeric">${faltanteInicial === 0 ? '-' : formatBRL(faltanteInicial)}</td>
@@ -1351,7 +1392,7 @@
             ${cobertoCentral > 0 ? formatBRL(cobertoCentral) : '-'}
           </td>
           <td class="numeric" style="font-weight: 700; ${saldoRestanteRua === 0 ? 'color:#15803d;' : 'color:#ea580c;'}">
-            ${saldoRestanteRua === 0 ? 'R$ 0,00 (Meta Batida)' : formatBRL(saldoRestanteRua)}
+            ${saldoRestanteRua === 0 ? 'R$ 0,00' : formatBRL(saldoRestanteRua)}
           </td>
           <td class="numeric" style="color: #1d4ed8; font-weight: 800;">
             ${pontosEngatilhados > 0 ? `+${pontosEngatilhados.toFixed(2)}` : '-'}
@@ -1382,7 +1423,7 @@
 
       const totalPontosRestantesRua = Math.max(0, 19.29 - totalPontosEngatilhadosCentral);
       document.getElementById('totalPontosRestantesRua').textContent = totalPontosRestantesRua.toFixed(2);
-      document.getElementById('badgePontosHeader').textContent = `${totalPontosRestantesRua.toFixed(2)} Pontos a Buscar na Rua`;
+      document.getElementById('badgePontosHeader').textContent = `${totalPontosRestantesRua.toFixed(2)} Pts a Buscar`;
 
       // Atualizar Top KPI & Gauge
       const pontuacaoBase = 29.71;
@@ -1396,10 +1437,10 @@
       document.getElementById('headerMissingPointsText').textContent = `Faltam: ${totalPontosRestantesRua.toFixed(2)} pts`;
 
       document.getElementById('headerCentralVolumeText').textContent = formatBRL(totalCentral);
-      document.getElementById('headerCentralCountText').textContent = `${centralProposals.length} propostas cadastradas`;
+      document.getElementById('headerCentralCountText').textContent = `${centralProposals.length} propostas`;
 
       // Círculo SVG de progresso
-      const circumference = 188.5;
+      const circumference = 144.5;
       const offset = circumference - (percentualProjetado / 100) * circumference;
       const circleBar = document.getElementById('circleBar');
       circleBar.style.strokeDashoffset = Math.max(0, offset);
@@ -1413,7 +1454,6 @@
         circleBar.style.stroke = '#ea580c';
       }
 
-      // Atualizar Banner Emocional com base na composição
       updateEmotionBanner(percentualProjetado, pontuacaoProjetada, totalPontosEngatilhadosCentral, totalPontosRestantesRua);
     }
 
@@ -1426,7 +1466,7 @@
         if (pctProj >= 95) {
           emojiEl.textContent = '🚀';
           titleEl.textContent = `Sensacional! A Central engatilha quase 100% da Dimensão Contratar!`;
-          descEl.innerHTML = `O estoque na Central garante <strong>+${pontosEngatilhados.toFixed(2)} pontos</strong>, elevando a carteira para <strong>${pontosProj.toFixed(2)} de 49,00 pontos (${pctProj.toFixed(1)}%)</strong>. Restam apenas ${pontosRestantes.toFixed(2)} pts na rua.`;
+          descEl.innerHTML = `O estoque na Central garante <strong>+${pontosEngatilhados.toFixed(2)} pontos</strong>, elevando a carteira para <strong>${pontosProj.toFixed(2)} de 49,00 pontos (${pctProj.toFixed(1)}%)</strong>. Restam ${pontosRestantes.toFixed(2)} pts na rua.`;
         } else if (pctProj >= 80) {
           emojiEl.textContent = '🎯';
           titleEl.textContent = `Ótima Cobertura: ${pontosProj.toFixed(2)} pontos projetados com a Central!`;
