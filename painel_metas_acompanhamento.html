@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acompanhamento de Metas - Dimensão Contratar</title>
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --brand-orange: #ea580c;
+      --brand-orange-light: #fff7ed;
+      --brand-orange-dark: #c2410c;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --warning: #eab308;
+      --warning-light: #fefce8;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --info: #0284c7;
+      --info-light: #f0f9ff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar Header */
+    .header-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #334155;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .kpi-container {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-item {
+      text-align: right;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .kpi-value.highlight {
+      color: #991b1b;
+    }
+
+    /* Circular Progress Indicator */
+    .circle-progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-circle {
+      position: relative;
+      width: 72px;
+      height: 72px;
+    }
+
+    .progress-circle svg {
+      transform: rotate(-90deg);
+      width: 72px;
+      height: 72px;
+    }
+
+    .progress-circle circle {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+    }
+
+    .progress-circle .bg-circle {
+      stroke: #f1f5f9;
+    }
+
+    .progress-circle .bar-circle {
+      stroke: #991b1b;
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 74.2; /* (1 - 0.6063) * 188.5 */
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .circle-inner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    /* Emotion Bar Banner */
+    .emotion-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .emotion-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emotion-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .emotion-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #9f1239;
+    }
+
+    .emotion-desc {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .btn-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border-color);
+      color: #334155;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .btn-primary {
+      background: var(--brand-orange);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-orange-dark);
+    }
+
+    /* Grid Layout for Cards */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Table Component */
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header h2 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #475569;
+      text-transform: uppercase;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 0.775rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    thead th.numeric {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    tbody td.numeric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    tbody tr.completed {
+      background-color: #f0fdf4;
+    }
+
+    tbody tr.completed:hover {
+      background-color: #dcfce7;
+    }
+
+    tfoot td {
+      padding: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      border-top: 2px solid var(--border-color);
+    }
+
+    tfoot td.numeric {
+      text-align: right;
+    }
+
+    /* Badges & Emotions */
+    .badge-emotion {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 0.725rem;
+      font-weight: 700;
+    }
+
+    .badge-critical {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-info {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .progress-bar-container {
+      width: 100px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* Simulator Panel */
+    .simulator-panel {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 2px dashed #cbd5e1;
+      padding: 20px;
+      margin-top: 24px;
+    }
+
+    .simulator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .simulator-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .sim-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .sim-card-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sim-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sim-input-row label {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .sim-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .sim-input:focus {
+      outline: none;
+      border-color: var(--brand-orange);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+      .btn-actions, .simulator-panel {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top KPI Header Card -->
+    <header class="header-card">
+      <div class="title-group">
+        <h1>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          Dimensão Contratar
+        </h1>
+        <p>Acompanhamento Operacional da Carteira &bull; Banco do Nordeste / FNE</p>
+      </div>
+
+      <div class="kpi-container">
+        <!-- Progress Circle & Percentual -->
+        <div class="circle-progress-wrapper">
+          <div class="kpi-item">
+            <div class="kpi-label">Percentual</div>
+            <div class="kpi-value highlight" id="headerPercentText">60,63%</div>
+          </div>
+          <div class="progress-circle">
+            <svg>
+              <circle class="bg-circle" cx="36" cy="36" r="30"></circle>
+              <circle class="bar-circle" id="circleBar" cx="36" cy="36" r="30"></circle>
+            </svg>
+            <div class="circle-inner-text" id="circleInnerText">61%</div>
+          </div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-label">Pontuação Atual</div>
+          <div class="kpi-value" id="headerPointsText">29,71</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-label">Máximo Possível</div>
+          <div class="kpi-value" style="color: #64748b;">49,00</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-label">Pontos a Conquistar</div>
+          <div class="kpi-value" style="color: #ea580c;" id="headerMissingPointsText">19,29</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Emotional / Sentiment Feedback Banner -->
+    <section class="emotion-banner" id="emotionBanner">
+      <div class="emotion-badge">
+        <div class="emotion-icon" id="emotionEmoji">⚡</div>
+        <div>
+          <div class="emotion-title" id="emotionTitle">Aceleração Necessária: Faltam 19,29 pontos!</div>
+          <div class="emotion-desc" id="emotionDesc">
+            Foco imediato na <strong>FNE Meta 2</strong> (maior conversão em pontos) e fechar o resíduo de R$ 59,6 mil na <strong>Captação</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-actions">
+        <button class="btn btn-outline" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / PDF
+        </button>
+        <button class="btn btn-primary" onclick="toggleSimulator()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          Simular Contratações
+        </button>
+      </div>
+    </section>
+
+    <!-- Table 1: Metas da Carteira -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Indicador: Metas da Carteira</h2>
+          <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Posição Vigente</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Variável</th>
+                <th>Status / Emoção</th>
+                <th class="numeric">Qtd</th>
+                <th class="numeric">Valor Realizado (R$) (a)</th>
+                <th class="numeric">Meta | Período (R$) (b)</th>
+                <th class="numeric">Meta | Anual (R$) (c)</th>
+                <th class="numeric">Performance | Período (%) (d=a/b)</th>
+              </tr>
+            </thead>
+            <tbody id="metasTableBody">
+              <!-- Rendered dynamically by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">TOTAL</td>
+                <td class="numeric" id="totalQtd">465</td>
+                <td class="numeric" id="totalRealizado">R$ 12.566.559,00</td>
+                <td class="numeric" id="totalMetaPeriodo">R$ 16.257.049,48</td>
+                <td class="numeric" id="totalMetaAnual">R$ 16.848.266,73</td>
+                <td class="numeric" id="totalPerformance">77,30%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Direcionamento para Resultados -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Direcionamento para Resultados (Matriz de Prioridade)</h2>
+          <span style="font-size: 0.775rem; color: #ea580c; font-weight: 700;">19,29 Pontos Disponíveis</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Variável</th>
+                <th>Prioridade / Eficiência</th>
+                <th class="numeric">Performance | Período (%)</th>
+                <th class="numeric">Valor a Realizar | Meta (R$)</th>
+                <th class="numeric">Pontos a Ganhar</th>
+              </tr>
+            </thead>
+            <tbody id="direcionamentoTableBody">
+              <!-- Rendered dynamically by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">TOTAL DE PONTOS A GANHAR</td>
+                <td class="numeric" id="totalValorARealizar">R$ 4.083.466,83</td>
+                <td class="numeric" style="color: #ea580c; font-size: 1.05rem;" id="totalPontosAGanhar">19,29</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulator Section (Interactive Offline Tool) -->
+    <div class="simulator-panel" id="simulatorSection" style="display: none;">
+      <div class="simulator-header">
+        <div class="simulator-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 14 14"></polyline>
+          </svg>
+          Simulador Offline: Novos Contratos a Injetar
+        </div>
+        <button class="btn btn-outline" onclick="resetSimulation()" style="font-size: 0.75rem;">
+          Zerar Simulação
+        </button>
+      </div>
+      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 16px;">
+        Digite abaixo os valores que você prevê contratar nos próximos dias para calcular instantaneamente sua nova performance e pontuação projetada.
+      </p>
+
+      <div class="sim-grid" id="simInputsGrid">
+        <!-- Injetado por JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Dados originais extraídos do painel oficial
+    const originalData = [
+      {
+        id: 'meta2',
+        name: 'FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor',
+        shortName: 'FNE Meta 2 (Cada Vez Melhor)',
+        qtd: 2,
+        realizado: 80172.00,
+        metaPeriodo: 1120231.56,
+        metaAnual: 1160861.73,
+        performance: 7.16,
+        valorARealizar: 1040059.56,
+        pontosAGanhar: 9.00,
+        prioridade: 'Máxima (R$ 115k / ponto)',
+        badgeClass: 'badge-critical',
+        emotion: '🥶 Crítico'
+      },
+      {
+        id: 'meta3',
+        name: 'FNE CONTRATAÇÃO META 3 - Portes: Mini, Micro e Pequeno',
+        shortName: 'FNE Meta 3 (Mini/Micro/Pequeno)',
+        qtd: 5,
+        realizado: 1012266.00,
+        metaPeriodo: 2591906.04,
+        metaAnual: 2685913.00,
+        performance: 39.05,
+        valorARealizar: 1579640.04,
+        pontosAGanhar: 5.49,
+        prioridade: 'Alta (R$ 287k / ponto)',
+        badgeClass: 'badge-critical',
+        emotion: '😰 Preocupante'
+      },
+      {
+        id: 'meta1',
+        name: 'FNE CONTRATAÇÃO META 1 - PRONAF (Exceto Agroamigo)',
+        shortName: 'FNE Meta 1 (PRONAF)',
+        qtd: 31,
+        realizado: 1692841.00,
+        metaPeriodo: 2742530.00,
+        metaAnual: 2842000.00,
+        performance: 61.73,
+        valorARealizar: 1049689.00,
+        pontosAGanhar: 3.44,
+        prioridade: 'Média (R$ 305k / ponto)',
+        badgeClass: 'badge-warning',
+        emotion: '😐 Atenção'
+      },
+      {
+        id: 'fundos',
+        name: 'FUNDOS DE INVESTIMENTOS',
+        shortName: 'Fundos de Investimentos',
+        qtd: 144,
+        realizado: 1739745.00,
+        metaPeriodo: 2154156.95,
+        metaAnual: 2232287.00,
+        performance: 80.76,
+        valorARealizar: 414411.95,
+        pontosAGanhar: 0.96,
+        prioridade: 'Baixa (R$ 431k / ponto)',
+        badgeClass: 'badge-info',
+        emotion: '😊 No Caminho'
+      },
+      {
+        id: 'captacao',
+        name: 'CAPTAÇÃO DE RECURSOS',
+        shortName: 'Captação de Recursos',
+        qtd: 82,
+        realizado: 541135.00,
+        metaPeriodo: 600801.28,
+        metaAnual: 622592.00,
+        performance: 90.07,
+        valorARealizar: 59666.28,
+        pontosAGanhar: 0.40,
+        prioridade: 'Quick Win (R$ 59k p/ cravar)',
+        badgeClass: 'badge-warning',
+        emotion: '🔥 Quase Lá'
+      },
+      {
+        id: 'desembolso',
+        name: 'FNE DESEMBOLSO',
+        shortName: 'FNE Desembolso',
+        qtd: 201,
+        realizado: 7532537.00,
+        metaPeriodo: 7048424.65,
+        metaAnual: 7304067.00,
+        performance: 106.87,
+        valorARealizar: 0,
+        pontosAGanhar: 0,
+        prioridade: 'Meta Concluída ✅',
+        badgeClass: 'badge-success',
+        emotion: '🚀 Batida!'
+      }
+    ];
+
+    // Estado da simulação (incrementos digitados pelo usuário)
+    let simulationAdditions = {
+      meta2: 0,
+      meta3: 0,
+      meta1: 0,
+      fundos: 0,
+      captacao: 0,
+      desembolso: 0
+    };
+
+    function formatBRL(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+    }
+
+    function formatPct(value) {
+      return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+
+    function getProgressColor(pct) {
+      if (pct >= 100) return '#16a34a';
+      if (pct >= 80) return '#0284c7';
+      if (pct >= 60) return '#eab308';
+      if (pct >= 30) return '#f97316';
+      return '#dc2626';
+    }
+
+    function renderTables() {
+      const metasTbody = document.getElementById('metasTableBody');
+      const directTbody = document.getElementById('direcionamentoTableBody');
+
+      metasTbody.innerHTML = '';
+      directTbody.innerHTML = '';
+
+      let totalSimRealizado = 0;
+      let totalMetaPeriodo = 0;
+      let totalMetaAnual = 0;
+      let totalQtd = 0;
+      let totalARealizar = 0;
+      let totalPontosGanhosSimulados = 0;
+
+      originalData.forEach(item => {
+        const added = simulationAdditions[item.id] || 0;
+        const simRealizado = item.realizado + added;
+        const simPerformance = (simRealizado / item.metaPeriodo) * 100;
+        const simARealizar = Math.max(0, item.metaPeriodo - simRealizado);
+
+        // Cálculo proporcional dos pontos a ganhar baseado no progresso
+        let pontosGanhos = 0;
+        if (item.valorARealizar > 0 && added > 0) {
+          const ratio = Math.min(1, added / item.valorARealizar);
+          pontosGanhos = ratio * item.pontosAGanhar;
+        }
+        totalPontosGanhosSimulados += pontosGanhos;
+
+        const simPontosRestantes = Math.max(0, item.pontosAGanhar - pontosGanhos);
+
+        totalSimRealizado += simRealizado;
+        totalMetaPeriodo += item.metaPeriodo;
+        totalMetaAnual += item.metaAnual;
+        totalQtd += item.qtd;
+        totalARealizar += simARealizar;
+
+        const isComplete = simPerformance >= 100;
+        const progressColor = getProgressColor(simPerformance);
+
+        // Linha Tabela 1
+        const tr1 = document.createElement('tr');
+        if (isComplete) tr1.classList.add('completed');
+        tr1.innerHTML = `
+          <td style="font-weight: 600;">${item.name}</td>
+          <td>
+            <span class="badge-emotion ${isComplete ? 'badge-success' : item.badgeClass}">
+              ${isComplete ? '🚀 Batida!' : item.emotion}
+            </span>
+          </td>
+          <td class="numeric">${item.qtd}</td>
+          <td class="numeric" style="${added > 0 ? 'color: #ea580c; font-weight:700;' : ''}">
+            ${formatBRL(simRealizado)}
+            ${added > 0 ? `<br><small style="color:#16a34a;">(+${formatBRL(added)})</small>` : ''}
+          </td>
+          <td class="numeric">${formatBRL(item.metaPeriodo)}</td>
+          <td class="numeric">${formatBRL(item.metaAnual)}</td>
+          <td class="numeric">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: ${Math.min(100, simPerformance)}%; background: ${progressColor};"></div>
+            </div>
+            <strong>${formatPct(simPerformance)}</strong>
+            ${isComplete ? '<span style="color:#16a34a; margin-left: 4px;">✔</span>' : ''}
+          </td>
+        `;
+        metasTbody.appendChild(tr1);
+
+        // Linha Tabela 2 (Direcionamento)
+        const tr2 = document.createElement('tr');
+        if (isComplete) tr2.classList.add('completed');
+        tr2.innerHTML = `
+          <td style="font-weight: 600;">${item.name}</td>
+          <td>
+            <span style="font-size: 0.775rem; font-weight: 700; color: ${isComplete ? '#16a34a' : '#475569'};">
+              ${isComplete ? '✔ 100% Alcançado' : item.prioridade}
+            </span>
+          </td>
+          <td class="numeric"><strong>${formatPct(simPerformance)}</strong></td>
+          <td class="numeric">${simARealizar === 0 ? '-' : formatBRL(simARealizar)}</td>
+          <td class="numeric" style="font-weight: 700; ${simPontosRestantes > 0 ? 'color:#ea580c;' : 'color:#16a34a;'}">
+            ${simPontosRestantes === 0 ? '-' : simPontosRestantes.toFixed(2)}
+          </td>
+        `;
+        directTbody.appendChild(tr2);
+      });
+
+      // Atualizar totais
+      document.getElementById('totalQtd').textContent = totalQtd;
+      document.getElementById('totalRealizado').textContent = formatBRL(totalSimRealizado);
+      document.getElementById('totalMetaPeriodo').textContent = formatBRL(totalMetaPeriodo);
+      document.getElementById('totalMetaAnual').textContent = formatBRL(totalMetaAnual);
+      const perfGlobal = (totalSimRealizado / totalMetaPeriodo) * 100;
+      document.getElementById('totalPerformance').textContent = formatPct(perfGlobal);
+
+      document.getElementById('totalValorARealizar').textContent = formatBRL(totalARealizar);
+      const pontosRestantesTotal = Math.max(0, 19.29 - totalPontosGanhosSimulados);
+      document.getElementById('totalPontosAGanhar').textContent = pontosRestantesTotal.toFixed(2);
+
+      // Atualizar Top KPI & Gauge
+      const pontuacaoBase = 29.71;
+      const pontuacaoAtualizada = Math.min(49.00, pontuacaoBase + totalPontosGanhosSimulados);
+      const percentualAtualizado = (pontuacaoAtualizada / 49.00) * 100;
+
+      document.getElementById('headerPointsText').textContent = pontuacaoAtualizada.toFixed(2);
+      document.getElementById('headerPercentText').textContent = formatPct(percentualAtualizado);
+      document.getElementById('headerMissingPointsText').textContent = pontosRestantesTotal.toFixed(2);
+      document.getElementById('circleInnerText').textContent = Math.round(percentualAtualizado) + '%';
+
+      // Atualizar círculo SVG
+      const circumference = 188.5;
+      const offset = circumference - (percentualAtualizado / 100) * circumference;
+      const circleBar = document.getElementById('circleBar');
+      circleBar.style.strokeDashoffset = Math.max(0, offset);
+
+      if (percentualAtualizado >= 90) {
+        circleBar.style.stroke = '#16a34a';
+      } else if (percentualAtualizado >= 75) {
+        circleBar.style.stroke = '#0284c7';
+      } else {
+        circleBar.style.stroke = '#991b1b';
+      }
+
+      // Atualizar Banner Emocional
+      updateEmotionBanner(percentualAtualizado, pontosRestantesTotal, totalPontosGanhosSimulados);
+    }
+
+    function updateEmotionBanner(percentual, pontosRestantes, pontosGanhos) {
+      const emojiEl = document.getElementById('emotionEmoji');
+      const titleEl = document.getElementById('emotionTitle');
+      const descEl = document.getElementById('emotionDesc');
+
+      if (pontosGanhos > 0) {
+        emojiEl.textContent = '🎯';
+        titleEl.textContent = `Simulação Ativa: +${pontosGanhos.toFixed(2)} pontos adicionados!`;
+        descEl.innerHTML = `Nova pontuação projetada: <strong>${(29.71 + pontosGanhos).toFixed(2)} / 49,00</strong>. Restam apenas <strong>${pontosRestantes.toFixed(2)} pts</strong>.`;
+      } else if (percentual >= 90) {
+        emojiEl.textContent = '🔥';
+        titleEl.textContent = 'Reta Final! Dimensão Contratar quase no teto máximo';
+        descEl.innerHTML = `Faltam apenas <strong>${pontosRestantes.toFixed(2)} pontos</strong> para atingir os 49,00 pontos.`;
+      } else {
+        emojiEl.textContent = '⚡';
+        titleEl.textContent = `Aceleração Necessária: Faltam ${pontosRestantes.toFixed(2)} pontos!`;
+        descEl.innerHTML = `Foco prioritário na <strong>FNE Meta 2</strong> (maior conversão: 9,00 pontos) e liquidar o resíduo de R$ 59,6k na <strong>Captação</strong>.`;
+      }
+    }
+
+    function buildSimulator() {
+      const grid = document.getElementById('simInputsGrid');
+      grid.innerHTML = '';
+
+      originalData.forEach(item => {
+        if (item.valorARealizar <= 0) return; // Meta já batida
+
+        const card = document.createElement('div');
+        card.className = 'sim-card';
+        card.innerHTML = `
+          <div class="sim-card-header" title="${item.name}">${item.shortName}</div>
+          <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 4px;">
+            Falta: <strong>${formatBRL(item.valorARealizar)}</strong> &bull; Vale <strong>${item.pontosAGanhar} pts</strong>
+          </div>
+          <div class="sim-input-row">
+            <label>R$</label>
+            <input 
+              type="number" 
+              class="sim-input" 
+              placeholder="0,00" 
+              min="0" 
+              step="5000"
+              value="${simulationAdditions[item.id] || ''}"
+              oninput="handleSimChange('${item.id}', this.value)"
+            >
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleSimChange(id, value) {
+      const num = parseFloat(value) || 0;
+      simulationAdditions[id] = Math.max(0, num);
+      renderTables();
+    }
+
+    function toggleSimulator() {
+      const panel = document.getElementById('simulatorSection');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        panel.style.display = 'none';
+      }
+    }
+
+    function resetSimulation() {
+      simulationAdditions = {
+        meta2: 0,
+        meta3: 0,
+        meta1: 0,
+        fundos: 0,
+        captacao: 0,
+        desembolso: 0
+      };
+      buildSimulator();
+      renderTables();
+    }
+
+    // Inicialização
+    buildSimulator();
+    renderTables();
+  </script>
+</body>
+</html>
