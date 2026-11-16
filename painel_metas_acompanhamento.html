@@ -3,30 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acompanhamento de Metas &amp; Estoque Central - Dimensão Contratar</title>
+  <title>Acompanhamento de Metas &amp; Esteira Central - Banco do Nordeste</title>
   <style>
     :root {
-      --bg-primary: #f8fafc;
+      /* Paleta Executiva e Harmoniosa (Fintech / Banco do Nordeste) */
+      --bg-body: #f8fafc;
       --bg-card: #ffffff;
-      --border-color: #e2e8f0;
+      --border-subtle: #e2e8f0;
+      --border-hover: #cbd5e1;
+      
       --text-main: #0f172a;
+      --text-secondary: #475569;
       --text-muted: #64748b;
+      
+      /* BNB Orange Accent */
       --brand-orange: #ea580c;
+      --brand-orange-hover: #c2410c;
       --brand-orange-light: #fff7ed;
-      --brand-orange-dark: #c2410c;
-      --success: #16a34a;
+      --brand-orange-border: #fed7aa;
+      
+      /* Central / Pipeline Blue Accent */
+      --pipeline-blue: #1d4ed8;
+      --pipeline-blue-hover: #1e40af;
+      --pipeline-blue-light: #eff6ff;
+      --pipeline-blue-border: #bfdbfe;
+      
+      /* Status Semânticos */
+      --success-green: #15803d;
       --success-light: #f0fdf4;
-      --warning: #eab308;
-      --warning-light: #fefce8;
-      --danger: #dc2626;
+      --success-border: #bbf7d0;
+
+      --warning-amber: #b45309;
+      --warning-light: #fffbeb;
+      --warning-border: #fde68a;
+
+      --danger-red: #b91c1c;
       --danger-light: #fef2f2;
-      --info: #0284c7;
-      --info-light: #f0f9ff;
-      --purple: #7c3aed;
-      --purple-light: #f5f3ff;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --danger-border: #fecaca;
+
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
     }
 
     * {
@@ -37,22 +56,23 @@
     }
 
     body {
-      background-color: var(--bg-primary);
+      background-color: var(--bg-body);
       color: var(--text-main);
       padding: 24px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
-    /* Top Bar Header */
+    /* ─── Top Bar Header ─── */
     .header-card {
       background: var(--bg-card);
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
       padding: 22px 28px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
@@ -60,60 +80,68 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .title-group h1 {
       font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #1e293b;
+      letter-spacing: 0.03em;
+      color: #0f172a;
       text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .title-group p {
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .kpi-container {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     .kpi-item {
       text-align: right;
+      padding: 4px 10px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .kpi-item:last-child {
+      border-right: none;
+      padding-right: 0;
     }
 
     .kpi-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
     .kpi-value {
       font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-main);
+      font-variant-numeric: tabular-nums;
     }
 
-    .kpi-value.highlight {
-      color: #991b1b;
-    }
+    .kpi-value.highlight-orange { color: var(--brand-orange); }
+    .kpi-value.highlight-blue { color: var(--pipeline-blue); }
+    .kpi-value.highlight-green { color: var(--success-green); }
 
-    .kpi-value.projected {
-      color: var(--purple);
-    }
-
-    /* Circular Progress Indicator */
+    /* ─── Circular Progress Gauge ─── */
     .circle-progress-wrapper {
       display: flex;
       align-items: center;
@@ -122,19 +150,19 @@
 
     .progress-circle {
       position: relative;
-      width: 70px;
-      height: 70px;
+      width: 68px;
+      height: 68px;
     }
 
     .progress-circle svg {
       transform: rotate(-90deg);
-      width: 70px;
-      height: 70px;
+      width: 68px;
+      height: 68px;
     }
 
     .progress-circle circle {
       fill: none;
-      stroke-width: 7;
+      stroke-width: 6.5;
       stroke-linecap: round;
     }
 
@@ -143,7 +171,7 @@
     }
 
     .progress-circle .bar-circle {
-      stroke: #991b1b;
+      stroke: var(--brand-orange);
       stroke-dasharray: 188.5;
       stroke-dashoffset: 74.2;
       transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease;
@@ -156,15 +184,15 @@
       transform: translate(-50%, -50%);
       font-size: 0.85rem;
       font-weight: 800;
-      color: #991b1b;
+      color: var(--text-main);
     }
 
-    /* Emotion Bar Banner */
+    /* ─── Emotion & Strategy Banner ─── */
     .emotion-banner {
-      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 50%, #f5f3ff 100%);
-      border: 1px solid #fed7aa;
-      border-radius: 12px;
-      padding: 16px 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 60%, #eff6ff 100%);
+      border: 1px solid var(--brand-orange-border);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
       margin-bottom: 24px;
       display: flex;
       align-items: center;
@@ -181,19 +209,19 @@
     }
 
     .emotion-icon {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       line-height: 1;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
     }
 
     .emotion-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: #9f1239;
+      color: #9a3412;
     }
 
     .emotion-desc {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #334155;
       margin-top: 2px;
     }
@@ -209,7 +237,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       font-size: 0.825rem;
       font-weight: 600;
       cursor: pointer;
@@ -219,57 +247,236 @@
 
     .btn-outline {
       background: #ffffff;
-      border-color: var(--border-color);
+      border-color: var(--border-subtle);
       color: #334155;
     }
 
     .btn-outline:hover {
-      background: #f1f5f9;
+      background: #f8fafc;
+      border-color: var(--border-hover);
       color: #0f172a;
     }
 
-    .btn-primary {
+    .btn-orange {
       background: var(--brand-orange);
       color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background: var(--brand-orange-dark);
+    .btn-orange:hover {
+      background: var(--brand-orange-hover);
     }
 
-    .btn-purple {
-      background: var(--purple);
+    .btn-blue {
+      background: var(--pipeline-blue);
       color: #ffffff;
     }
 
-    .btn-purple:hover {
-      background: #6d28d9;
+    .btn-blue:hover {
+      background: var(--pipeline-blue-hover);
     }
 
     .btn-danger {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #fecaca;
+      background: #ffffff;
+      color: var(--danger-red);
+      border-color: var(--danger-border);
     }
 
     .btn-danger:hover {
-      background: #fecaca;
+      background: var(--danger-light);
     }
 
-    /* Cards and Tables */
+    /* ─── Section: Estoque Central / Pipeline ─── */
+    .central-inventory-section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── Formulário Limpo de Inclusão com Máscara em Reais ─── */
+    .central-form-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1.4fr 1.4fr 1.2fr auto;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 1024px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input-currency-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input.with-currency {
+      padding-left: 36px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--brand-orange);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+
+    /* ─── Tabela de Propostas da Central ─── */
+    .proposals-table-wrapper {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .proposals-list-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .proposals-list-table th {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .proposals-list-table td {
+      padding: 10px 14px;
+      font-size: 0.825rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #334155;
+    }
+
+    .proposals-list-table tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .tag-program {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #dbeafe;
+    }
+
+    /* ─── Cards & Tabelas Principais ─── */
     .card {
       background: var(--bg-card);
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
       margin-bottom: 24px;
     }
 
     .card-header {
-      padding: 16px 20px;
+      padding: 16px 22px;
       background: #ffffff;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -280,8 +487,8 @@
     .card-header h2 {
       font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #334155;
+      letter-spacing: 0.03em;
+      color: #1e293b;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -299,9 +506,9 @@
     }
 
     thead th {
-      background: #ea580c;
+      background: #ea580c; /* Laranja BNB elegante */
       color: #ffffff;
-      font-size: 0.775rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -309,8 +516,8 @@
       white-space: nowrap;
     }
 
-    thead th.th-purple {
-      background: #7c3aed;
+    thead th.th-pipeline {
+      background: #1e3a8a; /* Azul institucional escuro para a Esteira Central */
     }
 
     thead th.numeric {
@@ -319,8 +526,8 @@
 
     tbody td {
       padding: 12px 14px;
-      font-size: 0.85rem;
-      border-bottom: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border-subtle);
       color: #334155;
       white-space: nowrap;
     }
@@ -341,34 +548,36 @@
     tfoot td {
       padding: 14px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #f8fafc;
-      border-top: 2px solid var(--border-color);
+      border-top: 2px solid var(--border-subtle);
+      color: #0f172a;
     }
 
     tfoot td.numeric {
       text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Badges & Emotions */
+    /* ─── Badges & Status Emoção ─── */
     .badge-emotion {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 9999px;
       font-size: 0.725rem;
       font-weight: 700;
     }
 
-    .badge-critical { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .badge-warning  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-info     { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge-success  { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .badge-purple   { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .badge-critical { background: var(--danger-light); color: var(--danger-red); border: 1px solid var(--danger-border); }
+    .badge-warning  { background: var(--warning-light); color: var(--warning-amber); border: 1px solid var(--warning-border); }
+    .badge-info     { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .badge-success  { background: var(--success-light); color: var(--success-green); border: 1px solid var(--success-border); }
+    .badge-pipeline { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
 
     .progress-bar-container {
-      width: 90px;
+      width: 80px;
       height: 7px;
       background: #e2e8f0;
       border-radius: 4px;
@@ -383,125 +592,13 @@
       border-radius: 4px;
     }
 
-    /* Central Proposals Inventory Form Section */
-    .central-inventory-section {
-      background: #ffffff;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      padding: 22px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .form-subtitle {
-      font-size: 0.825rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .central-form-grid {
-      display: grid;
-      grid-template-columns: 2fr 1.3fr 1.3fr 1.4fr auto;
-      gap: 12px;
-      align-items: flex-end;
-      background: #f8fafc;
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 980px) {
-      .central-form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-field label {
-      font-size: 0.775rem;
-      font-weight: 700;
-      color: #475569;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .form-input, .form-select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 7px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #1e293b;
-      background: #ffffff;
-    }
-
-    .form-input:focus, .form-select:focus {
-      outline: none;
-      border-color: var(--purple);
-      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
-    }
-
-    /* Central Proposals Mini-Table */
-    .proposals-list-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-
-    .proposals-list-table th {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.725rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 10px 12px;
-      border-bottom: 2px solid var(--border-color);
-    }
-
-    .proposals-list-table td {
-      padding: 10px 12px;
-      font-size: 0.825rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .proposals-list-table tr:hover {
-      background-color: #faf5ff;
-    }
-
-    .tag-program {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.725rem;
-      font-weight: 700;
-      background: #ede9fe;
-      color: #5b21b6;
-    }
-
-    /* Print Styles */
+    /* ─── Print ─── */
     @media print {
       body {
         padding: 0;
         background: #fff;
       }
-      .btn-actions, .central-form-grid, .btn-danger, #btnToggleCentral {
+      .btn-actions, .central-form-card, .btn-danger, #btnClearAllCentral {
         display: none !important;
       }
       .card, .central-inventory-section {
@@ -524,21 +621,21 @@
           </svg>
           Dimensão Contratar &amp; Pipeline Central
         </h1>
-        <p>Acompanhamento Operacional da Carteira &bull; Banco do Nordeste / FNE</p>
+        <p>Acompanhamento Integrado da Carteira &bull; Banco do Nordeste / FNE</p>
       </div>
 
       <div class="kpi-container">
-        <!-- Circular Gauge -->
+        <!-- Circular Progress Gauge -->
         <div class="circle-progress-wrapper">
           <div class="kpi-item">
             <div class="kpi-label">Perf. Realizada</div>
-            <div class="kpi-value highlight" id="headerPercentText">60,63%</div>
-            <div style="font-size: 0.72rem; color: #7c3aed; font-weight: 700;" id="headerProjPercentText">c/ Central: 60,63%</div>
+            <div class="kpi-value highlight-orange" id="headerPercentText">60,63%</div>
+            <div style="font-size: 0.72rem; color: #1d4ed8; font-weight: 700;" id="headerProjPercentText">c/ Central: 60,63%</div>
           </div>
           <div class="progress-circle">
             <svg>
-              <circle class="bg-circle" cx="35" cy="35" r="29"></circle>
-              <circle class="bar-circle" id="circleBar" cx="35" cy="35" r="29"></circle>
+              <circle class="bg-circle" cx="34" cy="34" r="28"></circle>
+              <circle class="bar-circle" id="circleBar" cx="34" cy="34" r="28"></circle>
             </svg>
             <div class="circle-inner-text" id="circleInnerText">61%</div>
           </div>
@@ -552,13 +649,13 @@
 
         <div class="kpi-item">
           <div class="kpi-label">Estoque na Central</div>
-          <div class="kpi-value projected" id="headerCentralVolumeText">R$ 0,00</div>
-          <div style="font-size: 0.72rem; color: #7c3aed; font-weight: 700;" id="headerCentralCountText">0 propostas</div>
+          <div class="kpi-value highlight-blue" id="headerCentralVolumeText">R$ 0,00</div>
+          <div style="font-size: 0.72rem; color: #1d4ed8; font-weight: 700;" id="headerCentralCountText">0 propostas</div>
         </div>
 
         <div class="kpi-item">
           <div class="kpi-label">Pontuação Projetada</div>
-          <div class="kpi-value" style="color: #7c3aed;" id="headerProjPointsText">29,71</div>
+          <div class="kpi-value highlight-green" id="headerProjPointsText">29,71</div>
           <div style="font-size: 0.72rem; color: #ea580c; font-weight: 700;" id="headerMissingPointsText">Faltam: 19,29 pts</div>
         </div>
       </div>
@@ -571,7 +668,7 @@
         <div>
           <div class="emotion-title" id="emotionTitle">Aceleração Necessária: Faltam 19,29 pontos!</div>
           <div class="emotion-desc" id="emotionDesc">
-            Cadastre o estoque de propostas enviadas à Central de Crédito para visualizar o impacto projetado nos pontos da carteira.
+            Cadastre o estoque de propostas enviadas à Central de Crédito para projetar a cobertura de metas e a pontuação máxima.
           </div>
         </div>
       </div>
@@ -585,7 +682,7 @@
           </svg>
           Imprimir / PDF
         </button>
-        <button class="btn btn-purple" onclick="carregarExemplosPropostas()">
+        <button class="btn btn-blue" onclick="carregarExemplosPropostas()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -598,99 +695,104 @@
 
     <!-- SECTION: ESTOQUE DE PROPOSTAS CENTRAL (CADASTRO E GESTÃO) -->
     <section class="central-inventory-section">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+      <div class="section-header">
         <div>
-          <div class="form-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5">
+          <div class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.5">
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
             </svg>
             Estoque de Propostas na Central de Crédito (Esteira / Pipeline)
           </div>
-          <div class="form-subtitle">
-            Selecione o programa de crédito e informe o valor da proposta para integrar à projeção da carteira.
+          <div class="section-subtitle">
+            Informe o valor em reais (R$) e vincule ao programa de crédito correspondente para compor a análise.
           </div>
         </div>
-        <button class="btn btn-outline" style="font-size: 0.75rem;" onclick="limparTodoEstoque()">
+        <button class="btn btn-outline" id="btnClearAllCentral" style="font-size: 0.75rem;" onclick="limparTodoEstoque()">
           🗑 Limpar Estoque Central
         </button>
       </div>
 
-      <!-- Formulário de Inclusão com Select -->
-      <form id="formCentralProposal" onsubmit="adicionarPropostaCentral(event)" class="central-form-grid">
-        <div class="form-field">
-          <label>Programa de Crédito *</label>
-          <select id="selectPrograma" class="form-select" required>
-            <option value="">Selecione o Programa de Crédito...</option>
-            <option value="meta2">FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor</option>
-            <option value="meta3">FNE CONTRATAÇÃO META 3 - Portes: Mini, Micro e Pequeno</option>
-            <option value="meta1">FNE CONTRATAÇÃO META 1 - PRONAF (Exceto Agroamigo)</option>
-            <option value="fundos">FUNDOS DE INVESTIMENTOS</option>
-            <option value="captacao">CAPTAÇÃO DE RECURSOS</option>
-            <option value="desembolso">FNE DESEMBOLSO</option>
-          </select>
-        </div>
+      <!-- Formulário de Inclusão Corrigido com Máscara Monetária em Reais -->
+      <form id="formCentralProposal" onsubmit="adicionarPropostaCentral(event)" class="central-form-card">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Programa de Crédito *</label>
+            <select id="selectPrograma" class="form-select" required>
+              <option value="">Selecione o Programa de Crédito...</option>
+              <option value="meta2">FNE CONTRATAÇÃO META 2 - FNE Cada Vez Melhor</option>
+              <option value="meta3">FNE CONTRATAÇÃO META 3 - Portes: Mini, Micro e Pequeno</option>
+              <option value="meta1">FNE CONTRATAÇÃO META 1 - PRONAF (Exceto Agroamigo)</option>
+              <option value="fundos">FUNDOS DE INVESTIMENTOS</option>
+              <option value="captacao">CAPTAÇÃO DE RECURSOS</option>
+              <option value="desembolso">FNE DESEMBOLSO</option>
+            </select>
+          </div>
 
-        <div class="form-field">
-          <label>Valor da Proposta (R$) *</label>
-          <input 
-            type="number" 
-            id="inputValorProposta" 
-            class="form-input" 
-            placeholder="Ex: 150000.00" 
-            step="1000" 
-            min="100" 
-            required
-          >
-        </div>
+          <div class="form-field">
+            <label>Valor da Proposta (R$) *</label>
+            <div class="input-currency-wrapper">
+              <span class="currency-symbol">R$</span>
+              <input 
+                type="text" 
+                inputmode="numeric"
+                id="inputValorProposta" 
+                class="form-input with-currency" 
+                placeholder="0,00" 
+                required
+                autocomplete="off"
+              >
+            </div>
+          </div>
 
-        <div class="form-field">
-          <label>Nº Proposta / Cliente</label>
-          <input 
-            type="text" 
-            id="inputNomeProposta" 
-            class="form-input" 
-            placeholder="Ex: #48291 - Fazenda São José"
-          >
-        </div>
+          <div class="form-field">
+            <label>Nº Proposta / Beneficiário</label>
+            <input 
+              type="text" 
+              id="inputNomeProposta" 
+              class="form-input" 
+              placeholder="Ex: #48291 - Fazenda São José"
+            >
+          </div>
 
-        <div class="form-field">
-          <label>Fase / Central</label>
-          <select id="selectFaseCentral" class="form-select">
-            <option value="ENVIADO PARA CENTRAL">ENVIADO PARA CENTRAL</option>
-            <option value="EM ANÁLISE NA CENTRAL">EM ANÁLISE NA CENTRAL</option>
-            <option value="PARECER FAVORÁVEL">PARECER FAVORÁVEL</option>
-            <option value="AUTORIZADO ENVIO CENTRAL">AUTORIZADO ENVIO CENTRAL</option>
-            <option value="CONTRATO EM EMISSÃO">CONTRATO EM EMISSÃO</option>
-          </select>
-        </div>
+          <div class="form-field">
+            <label>Fase na Central</label>
+            <select id="selectFaseCentral" class="form-select">
+              <option value="ENVIADO PARA CENTRAL">ENVIADO PARA CENTRAL</option>
+              <option value="EM ANÁLISE NA CENTRAL">EM ANÁLISE NA CENTRAL</option>
+              <option value="PARECER FAVORÁVEL">PARECER FAVORÁVEL</option>
+              <option value="AUTORIZADO ENVIO CENTRAL">AUTORIZADO ENVIO CENTRAL</option>
+              <option value="CONTRATO EM EMISSÃO">CONTRATO EM EMISSÃO</option>
+            </select>
+          </div>
 
-        <div>
-          <button type="submit" class="btn btn-purple" style="width: 100%; height: 38px;">
-            ➕ Incluir Proposta
-          </button>
+          <div>
+            <button type="submit" class="btn btn-blue" style="width: 100%; height: 38px;">
+              ➕ Incluir Proposta
+            </button>
+          </div>
         </div>
       </form>
 
       <!-- Lista de Propostas Cadastradas no Estoque -->
-      <div style="margin-top: 14px;">
+      <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase;">
-            Propostas em Tramitação na Central (<span id="countCentralBadge">0</span>)
+          <span style="font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase;">
+            Propostas Cadastradas na Esteira (<span id="countCentralBadge">0</span>)
           </span>
-          <span style="font-size: 0.825rem; font-weight: 800; color: #7c3aed;" id="sumCentralBadge">
-            Total Central: R$ 0,00
+          <span style="font-size: 0.825rem; font-weight: 800; color: #1d4ed8;" id="sumCentralBadge">
+            Total em Carteira: R$ 0,00
           </span>
         </div>
 
-        <div class="table-responsive" style="max-height: 240px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div class="proposals-table-wrapper">
           <table class="proposals-list-table">
             <thead>
               <tr>
                 <th>Proposta / Beneficiário</th>
                 <th>Programa de Crédito</th>
                 <th>Fase / Central</th>
-                <th class="numeric">Valor da Proposta</th>
+                <th class="numeric">Valor da Proposta (R$)</th>
                 <th style="text-align: center; width: 60px;">Ação</th>
               </tr>
             </thead>
@@ -717,7 +819,7 @@
           </svg>
           Indicador: Metas da Carteira + Composição com Central
         </h2>
-        <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Realizado + Pipeline Central</span>
+        <span style="font-size: 0.775rem; color: #64748b; font-weight: 600;">Posição Realizada + Esteira Central</span>
       </div>
       <div class="table-responsive">
         <table>
@@ -727,11 +829,11 @@
               <th>Status / Emoção</th>
               <th class="numeric">Qtd Realiz.</th>
               <th class="numeric">Valor Realizado (R$) (a)</th>
-              <th class="numeric th-purple">Estoque Central (R$) (b)</th>
-              <th class="numeric th-purple">Projetado (R$) (a+b)</th>
+              <th class="numeric th-pipeline">Estoque Central (R$) (b)</th>
+              <th class="numeric th-pipeline">Projetado (R$) (a+b)</th>
               <th class="numeric">Meta Período (R$) (c)</th>
               <th class="numeric">Perf. Realizada (%) (a/c)</th>
-              <th class="numeric th-purple">Perf. Projetada (%)</th>
+              <th class="numeric th-pipeline">Perf. Projetada (%)</th>
             </tr>
           </thead>
           <tbody id="metasTableBody">
@@ -742,11 +844,11 @@
               <td colspan="2">TOTAL GERAL</td>
               <td class="numeric" id="totalQtd">465</td>
               <td class="numeric" id="totalRealizado">R$ 12.566.559,00</td>
-              <td class="numeric" style="color: #7c3aed;" id="totalCentral">R$ 0,00</td>
-              <td class="numeric" style="color: #7c3aed;" id="totalProjetado">R$ 12.566.559,00</td>
+              <td class="numeric" style="color: #1d4ed8;" id="totalCentral">R$ 0,00</td>
+              <td class="numeric" style="color: #1d4ed8;" id="totalProjetado">R$ 12.566.559,00</td>
               <td class="numeric" id="totalMetaPeriodo">R$ 16.257.049,48</td>
               <td class="numeric" id="totalPerformance">77,30%</td>
-              <td class="numeric" style="color: #7c3aed;" id="totalProjPerformance">77,30%</td>
+              <td class="numeric" style="color: #1d4ed8;" id="totalProjPerformance">77,30%</td>
             </tr>
           </tfoot>
         </table>
@@ -772,9 +874,9 @@
               <th>Variável / Programa</th>
               <th>Prioridade / Eficiência</th>
               <th class="numeric">Valor a Realizar Inicial (R$)</th>
-              <th class="numeric th-purple">Coberto p/ Central (R$)</th>
+              <th class="numeric th-pipeline">Coberto p/ Central (R$)</th>
               <th class="numeric">Saldo Restante na Rua (R$)</th>
-              <th class="numeric th-purple">Pontos Engatilhados (Central)</th>
+              <th class="numeric th-pipeline">Pontos Engatilhados (Central)</th>
               <th class="numeric">Pontos a Buscar na Rua</th>
             </tr>
           </thead>
@@ -785,9 +887,9 @@
             <tr>
               <td colspan="2">TOTAL</td>
               <td class="numeric" id="totalValorARealizarInicial">R$ 4.083.466,83</td>
-              <td class="numeric" style="color: #7c3aed;" id="totalCobertoCentral">R$ 0,00</td>
+              <td class="numeric" style="color: #1d4ed8;" id="totalCobertoCentral">R$ 0,00</td>
               <td class="numeric" id="totalSaldoRestanteRua">R$ 4.083.466,83</td>
-              <td class="numeric" style="color: #7c3aed; font-size: 1.05rem;" id="totalPontosEngatilhadosCentral">0,00</td>
+              <td class="numeric" style="color: #1d4ed8; font-size: 1.05rem;" id="totalPontosEngatilhadosCentral">+0,00</td>
               <td class="numeric" style="color: #ea580c; font-size: 1.05rem;" id="totalPontosRestantesRua">19,29</td>
             </tr>
           </tfoot>
@@ -893,8 +995,46 @@
     ];
 
     // Estoque de propostas da Central (persistido em localStorage)
-    const STORAGE_KEY = 'pronaf_painel_estoque_central_v1';
+    const STORAGE_KEY = 'pronaf_painel_estoque_central_v2';
     let centralProposals = [];
+
+    function formatBRL(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value || 0);
+    }
+
+    function formatPct(value) {
+      return (value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+
+    function getProgressColor(pct) {
+      if (pct >= 100) return '#15803d';
+      if (pct >= 80) return '#1d4ed8';
+      if (pct >= 60) return '#d97706';
+      if (pct >= 30) return '#ea580c';
+      return '#dc2626';
+    }
+
+    /* ─── Máscara Monetária Automática em Reais ─── */
+    const inputValorEl = document.getElementById('inputValorProposta');
+
+    function parseBRLString(str) {
+      if (!str) return 0;
+      // Remove tudo que não for dígito
+      const cleanDigits = str.toString().replace(/\D/g, '');
+      if (!cleanDigits) return 0;
+      return parseFloat(cleanDigits) / 100;
+    }
+
+    function formatCurrencyTyping(value) {
+      const numeric = parseBRLString(value);
+      if (numeric === 0) return '';
+      return numeric.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    inputValorEl.addEventListener('input', function(e) {
+      const formatted = formatCurrencyTyping(this.value);
+      this.value = formatted;
+    });
 
     function carregarEstoqueStorage() {
       try {
@@ -902,7 +1042,13 @@
         if (saved) {
           centralProposals = JSON.parse(saved);
         } else {
-          centralProposals = [];
+          // Migração da v1 se existir
+          const v1 = localStorage.getItem('pronaf_painel_estoque_central_v1');
+          if (v1) {
+            centralProposals = JSON.parse(v1);
+          } else {
+            centralProposals = [];
+          }
         }
       } catch (e) {
         console.error('Erro ao ler estoque do storage:', e);
@@ -918,33 +1064,24 @@
       }
     }
 
-    function formatBRL(value) {
-      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value || 0);
-    }
-
-    function formatPct(value) {
-      return (value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
-    }
-
-    function getProgressColor(pct) {
-      if (pct >= 100) return '#16a34a';
-      if (pct >= 80) return '#0284c7';
-      if (pct >= 60) return '#eab308';
-      if (pct >= 30) return '#f97316';
-      return '#dc2626';
-    }
-
     function adicionarPropostaCentral(event) {
       event.preventDefault();
       const selectProg = document.getElementById('selectPrograma');
-      const inputVal = document.getElementById('inputValorProposta');
       const inputNome = document.getElementById('inputNomeProposta');
       const selectFase = document.getElementById('selectFaseCentral');
 
       const programId = selectProg.value;
-      const valor = parseFloat(inputVal.value);
-      if (!programId || isNaN(valor) || valor <= 0) {
-        alert('Por favor, selecione um programa de crédito e informe um valor válido.');
+      const valor = parseBRLString(inputValorEl.value);
+
+      if (!programId) {
+        alert('Por favor, selecione um programa de crédito.');
+        selectProg.focus();
+        return;
+      }
+
+      if (isNaN(valor) || valor <= 0) {
+        alert('Por favor, informe um valor válido em reais (R$) para a proposta.');
+        inputValorEl.focus();
         return;
       }
 
@@ -962,8 +1099,8 @@
       centralProposals.unshift(novaProposta);
       salvarEstoqueStorage();
 
-      // Reset dos campos de valor e nome
-      inputVal.value = '';
+      // Limpar formulário de forma segura
+      inputValorEl.value = '';
       inputNome.value = '';
 
       renderAll();
@@ -1017,7 +1154,7 @@
           id: 'ex_4',
           programId: 'captacao',
           programName: 'Captação de Recursos',
-          valor: 60000.00,
+          valor: 59666.28,
           nome: 'Proposta #81500 - CDB Agro Investidor',
           fase: 'CONTRATO EM EMISSÃO',
           dataCadastro: new Date().toLocaleDateString('pt-BR')
@@ -1036,7 +1173,7 @@
       countBadge.textContent = centralProposals.length;
 
       const totalVal = centralProposals.reduce((acc, p) => acc + p.valor, 0);
-      sumBadge.textContent = `Total Central: ${formatBRL(totalVal)}`;
+      sumBadge.textContent = `Total em Carteira: ${formatBRL(totalVal)}`;
 
       if (centralProposals.length === 0) {
         tbody.innerHTML = `
@@ -1052,17 +1189,17 @@
       centralProposals.forEach(p => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td style="font-weight: 600; color: #1e293b;">
+          <td style="font-weight: 600; color: #0f172a;">
             ${p.nome}
             <div style="font-size: 0.72rem; color: #94a3b8;">Cadastrado em: ${p.dataCadastro}</div>
           </td>
           <td><span class="tag-program">${p.programName}</span></td>
           <td>
-            <span class="badge-emotion badge-purple" style="font-size: 0.7rem;">
+            <span class="badge-emotion badge-info" style="font-size: 0.7rem;">
               ${p.fase}
             </span>
           </td>
-          <td class="numeric" style="font-weight: 700; color: #7c3aed;">
+          <td class="numeric" style="font-weight: 700; color: #1d4ed8;">
             ${formatBRL(p.valor)}
           </td>
           <td style="text-align: center;">
@@ -1177,11 +1314,11 @@
           </td>
           <td class="numeric">${item.qtd}</td>
           <td class="numeric">${formatBRL(item.realizado)}</td>
-          <td class="numeric" style="color: #7c3aed; font-weight: 700;">
+          <td class="numeric" style="color: #1d4ed8; font-weight: 700;">
             ${centralVal > 0 ? formatBRL(centralVal) : '-'}
-            ${countByProgram[item.id] > 0 ? `<br><small style="color:#6d28d9;">(${countByProgram[item.id]} prop.)</small>` : ''}
+            ${countByProgram[item.id] > 0 ? `<br><small style="color:#2563eb;">(${countByProgram[item.id]} prop.)</small>` : ''}
           </td>
-          <td class="numeric" style="color: ${centralVal > 0 ? '#7c3aed' : '#334155'}; font-weight: 700;">
+          <td class="numeric" style="color: ${centralVal > 0 ? '#1d4ed8' : '#334155'}; font-weight: 700;">
             ${formatBRL(projetadoVal)}
           </td>
           <td class="numeric">${formatBRL(item.metaPeriodo)}</td>
@@ -1190,11 +1327,11 @@
               <div class="progress-bar-fill" style="width: ${Math.min(100, perfRealizada)}%; background: ${getProgressColor(perfRealizada)};"></div>
             </div>
             <strong>${formatPct(perfRealizada)}</strong>
-            ${isRealizedComplete ? '<span style="color:#16a34a;">✔</span>' : ''}
+            ${isRealizedComplete ? '<span style="color:#15803d; margin-left: 2px;">✔</span>' : ''}
           </td>
-          <td class="numeric" style="color: #7c3aed; font-weight: 800;">
+          <td class="numeric" style="color: #1d4ed8; font-weight: 800;">
             ${formatPct(perfProjetada)}
-            ${isProjComplete ? '<span style="color:#16a34a; margin-left: 4px;">🎯</span>' : ''}
+            ${isProjComplete ? '<span style="color:#15803d; margin-left: 4px;">🎯</span>' : ''}
           </td>
         `;
         metasTbody.appendChild(tr1);
@@ -1205,21 +1342,21 @@
         tr2.innerHTML = `
           <td style="font-weight: 600;">${item.name}</td>
           <td>
-            <span style="font-size: 0.775rem; font-weight: 700; color: ${saldoRestanteRua === 0 ? '#16a34a' : '#475569'};">
+            <span style="font-size: 0.775rem; font-weight: 700; color: ${saldoRestanteRua === 0 ? '#15803d' : '#475569'};">
               ${saldoRestanteRua === 0 ? '✔ Coberto / Batida' : item.prioridade}
             </span>
           </td>
           <td class="numeric">${faltanteInicial === 0 ? '-' : formatBRL(faltanteInicial)}</td>
-          <td class="numeric" style="color: #7c3aed; font-weight: 700;">
+          <td class="numeric" style="color: #1d4ed8; font-weight: 700;">
             ${cobertoCentral > 0 ? formatBRL(cobertoCentral) : '-'}
           </td>
-          <td class="numeric" style="font-weight: 700; ${saldoRestanteRua === 0 ? 'color:#16a34a;' : 'color:#ea580c;'}">
-            ${saldoRestanteRua === 0 ? '0,00 (Meta Batida)' : formatBRL(saldoRestanteRua)}
+          <td class="numeric" style="font-weight: 700; ${saldoRestanteRua === 0 ? 'color:#15803d;' : 'color:#ea580c;'}">
+            ${saldoRestanteRua === 0 ? 'R$ 0,00 (Meta Batida)' : formatBRL(saldoRestanteRua)}
           </td>
-          <td class="numeric" style="color: #7c3aed; font-weight: 800;">
+          <td class="numeric" style="color: #1d4ed8; font-weight: 800;">
             ${pontosEngatilhados > 0 ? `+${pontosEngatilhados.toFixed(2)}` : '-'}
           </td>
-          <td class="numeric" style="font-weight: 700; ${pontosRestantesRua > 0 ? 'color:#ea580c;' : 'color:#16a34a;'}">
+          <td class="numeric" style="font-weight: 700; ${pontosRestantesRua > 0 ? 'color:#ea580c;' : 'color:#15803d;'}">
             ${pontosRestantesRua === 0 ? '-' : pontosRestantesRua.toFixed(2)}
           </td>
         `;
@@ -1269,11 +1406,11 @@
       document.getElementById('circleInnerText').textContent = Math.round(percentualProjetado) + '%';
 
       if (percentualProjetado >= 90) {
-        circleBar.style.stroke = '#16a34a';
+        circleBar.style.stroke = '#15803d';
       } else if (percentualProjetado >= 75) {
-        circleBar.style.stroke = '#7c3aed';
+        circleBar.style.stroke = '#1d4ed8';
       } else {
-        circleBar.style.stroke = '#991b1b';
+        circleBar.style.stroke = '#ea580c';
       }
 
       // Atualizar Banner Emocional com base na composição
