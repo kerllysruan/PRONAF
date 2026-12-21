@@ -26,6 +26,7 @@ import ProjetistaRegister from "./pages/ProjetistaRegister";
 import ProjetistaDashboard from "./pages/ProjetistaDashboard";
 const PronafA2Page = React.lazy(() => import("./pages/PLANILHA PRONAF/PronafA2Page"));
 const ParametrosTecnicosPage = React.lazy(() => import("./pages/ParametrosTecnicosPage"));
+const ApresentacaoBnbPage = React.lazy(() => import("./pages/apresentacao/ApresentacaoBnbPage"));
 import { PermissionGate } from "@/components/auth/PermissionGate";
 import { Loader2 } from "lucide-react";
 
@@ -51,6 +52,22 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (!user) return <Navigate to="/auth" replace />;
 
   return <AppLayout>{children}</AppLayout>;
+}
+
+function ProtectedFullScreenRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#050d0a]">
+        <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
+      </div>
+    );
+  }
+
+  if (!user) return <Navigate to="/auth" replace />;
+
+  return <>{children}</>;
 }
 
 function AuthRoute() {
@@ -108,6 +125,24 @@ const AppRoutes = () => (
     <Route path="/controle-acesso" element={<ProtectedRoute><PermissionGate permission="can_view_access_control" showError><AccessControl /></PermissionGate></ProtectedRoute>} />
     <Route path="/admin/agencies" element={<ProtectedRoute><PermissionGate requireAdmin showError><AdminAgencies /></PermissionGate></ProtectedRoute>} />
     <Route path="/documentacao-plataforma" element={<ProtectedRoute><PlatformDocumentation /></ProtectedRoute>} />
+    <Route
+      path="/apresentacao"
+      element={
+        <ProtectedFullScreenRoute>
+          <PermissionGate permission="can_view_dashboard" showError>
+            <Suspense
+              fallback={
+                <div className="min-h-screen flex items-center justify-center bg-[#050d0a]">
+                  <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
+                </div>
+              }
+            >
+              <ApresentacaoBnbPage />
+            </Suspense>
+          </PermissionGate>
+        </ProtectedFullScreenRoute>
+      }
+    />
     <Route
       path="/pronaf-a2"
       element={
