@@ -2,17 +2,17 @@ import React from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
+  Building2,
+  Landmark,
   FileSpreadsheet,
   FileWarning,
   ShieldAlert,
   EyeOff,
-  UserCheck,
-  ClipboardList,
-  Sliders,
-  Link2,
-  Building2,
   CheckCircle2,
-  Landmark,
+  Box,
+  Link2,
+  ClipboardCheck,
+  ShieldCheck,
 } from "lucide-react";
 import type { PitchMetrics } from "../types";
 import { formatCompactBRL, formatInt } from "../pitchData";
@@ -20,24 +20,25 @@ import {
   AmbientBackdrop,
   BNB,
   BnbSectionHeader,
+  BrowserFrame,
   CountUp,
   EXEC_EASE,
+  type MediaZoomPayload,
 } from "../PitchEffects";
 
-interface SlideProps {
+interface SlideHeroProps {
   metrics: PitchMetrics;
   onNext: () => void;
   onStartTimer: () => void;
 }
 
-/* ── SLIDE 01: CAPA INSTITUCIONAL BNB — AUTORIZAÇÃO DE IMPLANTAÇÃO ─────── */
-export function SlideHero({ metrics, onNext, onStartTimer }: SlideProps) {
+/* ── SLIDE 01: CAPA INSTITUCIONAL BNB ──────────────────────────────────── */
+export function SlideHero({ metrics, onNext, onStartTimer }: SlideHeroProps) {
   return (
     <div className="relative flex h-full w-full flex-col justify-center overflow-hidden px-6 sm:px-14 lg:px-20">
       <AmbientBackdrop imageSrc="/agri_8k_wallpaper.jpg" imageOpacity={0.2} variant="bnb-red" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl space-y-7">
-        {/* Institutional Lockup */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,74 +50,75 @@ export function SlideHero({ metrics, onNext, onStartTimer }: SlideProps) {
             Proposta de Autorização de Implantação
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-            Banco do Nordeste &bull; PRONAF
+            Agências &amp; Centrais &bull; Banco do Nordeste
           </span>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: EXEC_EASE }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EXEC_EASE }}
           className="space-y-4 max-w-4xl"
         >
           <h1
             className="text-4xl sm:text-6xl lg:text-[4.5rem] font-black tracking-tight text-white leading-[1.03]"
             style={{ fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif" }}
           >
-            SuperGestão{" "}
-            <span style={{ color: BNB.yellow }}>PRONAF</span>
+            SuperGestão <span style={{ color: BNB.yellow }}>PRONAF</span>
           </h1>
           <p className="text-lg sm:text-2xl text-white/90 font-normal leading-relaxed max-w-3xl">
-            Uma solução pronta, validada em campo e sem ruptura para{" "}
-            <strong className="font-bold text-white">acelerar contratações, eliminar retrabalho e blindar o crédito rural</strong>{" "}
-            nas agências do Banco do Nordeste.
+            Controle de estoque, envio digital de documentação e validação pré-Central para{" "}
+            <strong className="font-bold text-white">
+              eliminar o retrabalho das agências e acelerar as centrais do BNB.
+            </strong>
           </p>
         </motion.div>
 
-        {/* 3 Real Evidence Anchors */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18, ease: EXEC_EASE }}
+          transition={{ duration: 0.55, delay: 0.16, ease: EXEC_EASE }}
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl pt-1"
         >
           <div className="rounded-2xl bg-white p-5 shadow-xl border-b-4 border-[#F68B1F]">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#A6193C]">
-              Carteira Validada
+              Carteira Controlada
             </p>
             <p className="mt-1.5 text-3xl sm:text-4xl font-black text-[#2B2B2B]">
-              <CountUp value={metrics.totalVolume} formatter={(v) => formatCompactBRL(v)} duration={1050} />
+              <CountUp value={metrics.totalVolume} formatter={(v) => formatCompactBRL(v)} duration={950} />
             </p>
-            <p className="mt-1 text-xs font-medium text-[#646464]">Volume real sob gestão ativa</p>
+            <p className="mt-1 text-xs font-medium text-[#646464]">Volume real operado em estoque</p>
           </div>
 
           <div className="rounded-2xl bg-white p-5 shadow-xl border-b-4 border-[#07A684]">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#07A684]">
-              Propostas Operadas
+              Propostas no Funil
             </p>
             <p className="mt-1.5 text-3xl sm:text-4xl font-black text-[#2B2B2B]">
-              <CountUp value={metrics.totalProposals} formatter={(v) => formatInt(v)} duration={900} />
+              <CountUp value={metrics.totalProposals} formatter={(v) => formatInt(v)} duration={850} />
             </p>
             <p className="mt-1 text-xs font-medium text-[#646464]">
-              {metrics.agenciesCount} agências piloto em operação
+              {metrics.agenciesCount} agências piloto em produção
             </p>
           </div>
 
           <div className="rounded-2xl bg-white p-5 shadow-xl border-b-4 border-[#0996B6]">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#0996B6]">
-              Cobertura Real
+              Documentos Validados
             </p>
             <p className="mt-1.5 text-3xl sm:text-4xl font-black text-[#2B2B2B]">
-              <CountUp value={metrics.municipalitiesCount} formatter={(v) => formatInt(v)} duration={850} />
+              <CountUp value={metrics.docAudit.total} formatter={(v) => formatInt(v)} duration={850} />
             </p>
-            <p className="mt-1 text-xs font-medium text-[#646464]">Municípios atendidos no Maranhão</p>
+            <p className="mt-1 text-xs font-medium text-[#646464]">
+              {formatInt(metrics.docAudit.rejected)} erros barrados antes da Central
+            </p>
           </div>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: EXEC_EASE }}
+          transition={{ duration: 0.45, delay: 0.26, ease: EXEC_EASE }}
           className="flex flex-wrap items-center gap-4 pt-2"
         >
           <button
@@ -141,188 +143,240 @@ export function SlideHero({ metrics, onNext, onStartTimer }: SlideProps) {
   );
 }
 
-/* ── SLIDE 02: O CUSTO DE NÃO AGIR ─────────────────────────────────────── */
-const BOTTLENECKS = [
+/* ── SLIDE 02: PROBLEMAS REAIS DAS AGÊNCIAS E CENTRAIS ─────────────────── */
+const AGENCY_PROBLEMS = [
   {
-    icon: FileSpreadsheet,
-    code: "01",
-    color: BNB.red,
-    title: "Planilhas Fragmentadas na Origem",
-    desc: "Digitação manual em arquivos .xlsm soltos gera quebra de macros, versões duplicadas e retrabalho constante entre projetista e agência.",
-    impact: "Risco operacional logo na entrada",
+    icon: EyeOff,
+    title: "Sem Controle de Estoque Único",
+    desc: "Propostas espalhadas em planilhas locais e cadernos — sem saber o que está aguardando entrevista, pendente de doc ou parado.",
   },
   {
     icon: FileWarning,
-    code: "02",
-    color: BNB.orange,
-    title: "Devoluções Evitáveis na Central",
-    desc: "Documentos vencidos, ilegíveis ou fora do padrão só são barrados depois que já entraram na fila de análise.",
-    impact: "SLA estourado e fila congestionada",
+    title: "Cobrança Manual de Documentos",
+    desc: "Produtor manda fotos soltas por WhatsApp ou traz papel na agência; equipe perde horas organizando e cobrando faltantes.",
   },
   {
-    icon: ShieldAlert,
-    code: "03",
-    color: BNB.purple,
-    title: "Crítica Técnica Tardia (F3 / F4)",
-    desc: "Inconsistências de rebanho projetado ou suporte forrageiro aparecem tarde demais, multiplicando idas e vindas da proposta.",
-    impact: "Custo de análise multiplicado",
-  },
-  {
-    icon: EyeOff,
-    code: "04",
-    color: BNB.gray,
-    title: "Gestão no Retrovisor",
-    desc: "Sem visão consolidada do estoque por agência, programa e projetista, o gargalo só aparece no fechamento do mês.",
-    impact: "Decisão reativa, não preventiva",
+    icon: FileSpreadsheet,
+    title: "Planilhas .xlsm Vulneráveis",
+    desc: "Digitação manual em múltiplos arquivos gera perda de macros VBA, fórmulas quebradas e versões conflitantes.",
   },
 ];
 
-export function SlideChallenge() {
+const CENTRAL_PROBLEMS = [
+  {
+    icon: ShieldAlert,
+    title: "Recebe Dossiês com Erros Evitáveis",
+    desc: "Documentos vencidos, ilegíveis ou incompletos chegam até a fila da Central porque não houve pré-validação estruturada.",
+  },
+  {
+    icon: Building2,
+    title: "Devoluções e Fila Congestionada",
+    desc: "Cada proposta devolvida volta para o início do ciclo, consumindo duas ou três análises para uma mesma operação.",
+  },
+  {
+    icon: EyeOff,
+    title: "Inconsistência Técnica Tardia (F3 / F4)",
+    desc: "Falhas de rebanho projetado ou suporte forrageiro são descobertas só na análise final, travando o SLA do banco.",
+  },
+];
+
+export function SlideProblems() {
   return (
     <div className="relative flex h-full w-full flex-col justify-center overflow-hidden px-6 sm:px-14 lg:px-20">
       <AmbientBackdrop variant="bnb-light" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-7">
+      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EXEC_EASE }}
+          transition={{ duration: 0.4, ease: EXEC_EASE }}
         >
           <BnbSectionHeader
             index="02"
-            act="O Custo de Não Agir"
+            act="Problemas das Agências & Centrais"
             title={
               <>
-                Cada mês sem padrão custa{" "}
-                <span style={{ color: BNB.red }}>tempo da agência e fila na Central</span>
+                Onde a operação trava hoje —{" "}
+                <span style={{ color: BNB.red }}>na Agência e na Central</span>
               </>
             }
-            subtitle="O apetite de crédito do Banco do Nordeste já existe. A demanda do campo também. O gargalo está nos 4 vazamentos entre a entrevista e a contratação."
+            subtitle="O crédito existe e o produtor precisa. O gargalo está na falta de uma esteira única que organize o estoque, o envio documental e a validação antes da fila."
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {BOTTLENECKS.map((item, idx) => (
-            <motion.div
-              key={item.code}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.08 + idx * 0.06, ease: EXEC_EASE }}
-              className="rounded-2xl border border-[#E6E6E6] bg-white p-5 sm:p-6 shadow-[0_8px_28px_-16px_rgba(0,0,0,0.12)] border-l-4"
-              style={{ borderLeftColor: item.color }}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div
-                  className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm"
-                  style={{ backgroundColor: item.color }}
-                >
-                  <item.icon className="h-5 w-5" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Column 1: Agências */}
+          <motion.div
+            initial={{ opacity: 0, x: -14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EXEC_EASE }}
+            className="rounded-2xl border-2 border-[#F68B1F]/35 bg-white p-5 sm:p-6 shadow-sm space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-[#F0F0F0] pb-3">
+              <span className="rounded-full bg-[#F68B1F] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-white">
+                Na Ponta: Agências
+              </span>
+              <span className="text-xs font-bold text-[#646464]">Sobrecarga operacional</span>
+            </div>
+
+            <div className="space-y-3.5">
+              {AGENCY_PROBLEMS.map((p) => (
+                <div key={p.title} className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFE6CB] text-[#C96A0D]">
+                    <p.icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#2B2B2B]">{p.title}</h3>
+                    <p className="text-xs text-[#646464] leading-relaxed mt-0.5">{p.desc}</p>
+                  </div>
                 </div>
-                <span className="font-mono text-xs font-black text-[#B0B0B0]">{item.code}</span>
-              </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#2B2B2B]">{item.title}</h3>
-              <p className="mt-1.5 text-sm text-[#646464] leading-relaxed">{item.desc}</p>
-              <div className="mt-4 pt-3 border-t border-[#F0F0F0] text-[11px] font-bold uppercase tracking-wider text-[#646464]">
-                Consequência:{" "}
-                <span style={{ color: item.color }}>{item.impact}</span>
-              </div>
-            </motion.div>
-          ))}
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Column 2: Centrais */}
+          <motion.div
+            initial={{ opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: EXEC_EASE }}
+            className="rounded-2xl border-2 border-[#A6193C]/35 bg-white p-5 sm:p-6 shadow-sm space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-[#F0F0F0] pb-3">
+              <span className="rounded-full bg-[#A6193C] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-white">
+                Na Retaguarda: Centrais
+              </span>
+              <span className="text-xs font-bold text-[#646464]">Retrabalho e fila</span>
+            </div>
+
+            <div className="space-y-3.5">
+              {CENTRAL_PROBLEMS.map((p) => (
+                <div key={p.title} className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A6193C]/12 text-[#A6193C]">
+                    <p.icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#2B2B2B]">{p.title}</h3>
+                    <p className="text-xs text-[#646464] leading-relaxed mt-0.5">{p.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45, duration: 0.4 }}
-          className="rounded-xl bg-[#FFE6CB]/65 border-l-4 border-[#F68B1F] px-5 py-3.5 text-sm text-[#4A2504]"
-        >
-          <strong className="text-[#A6193C]">Por que autorizar agora:</strong> Resolver esses quatro vazamentos{" "}
-          <strong>não exige trocar os sistemas core</strong> nem paralisar agências — apenas padronizar a porta de entrada.
-        </motion.div>
+        <div className="rounded-xl bg-[#FFE6CB]/65 border-l-4 border-[#F68B1F] px-5 py-3 text-sm text-[#4A2504]">
+          <strong className="text-[#A6193C]">Conclusão:</strong> Agência sem controle de estoque + Central recebendo erro evitável ={" "}
+          <strong>menos contratações no mês com a mesma equipe.</strong>
+        </div>
       </div>
     </div>
   );
 }
 
-/* ── SLIDE 03: IMPLANTAÇÃO SEM RUPTURA ─────────────────────────────────── */
-const PIPELINE_STEPS = [
-  { step: "01", icon: UserCheck, color: BNB.blue, subtitle: "Rede Externa", title: "Credenciamento", desc: "Auto-cadastro com validação técnica prévia antes do acesso." },
-  { step: "02", icon: ClipboardList, color: BNB.red, subtitle: "Excel Oficial Intacto", title: "PRONAF A2 Digital", desc: "Formulário validado que exporta o .xlsm preservando 100% das macros." },
-  { step: "03", icon: Sliders, color: BNB.orange, subtitle: "Regras BNB", title: "Crítica Automática", desc: "27 regras normativas, suporte forrageiro (F4) e rebanho (F3)." },
-  { step: "04", icon: Link2, color: BNB.purple, subtitle: "Envio pelo Celular", title: "Token Zero-Papel", desc: "Produtor envia documentos via link seguro sem precisar de login." },
-  { step: "05", icon: Building2, color: BNB.blue, subtitle: "Pré-Auditoria", title: "Pronto p/ Central", desc: "Certidões e restrições barradas cedo antes de gerar fila." },
-  { step: "06", icon: CheckCircle2, color: BNB.green, subtitle: "Visão Diretoria", title: "Gestão em Tempo Real", desc: "Estoque vivo por agência, programa e projetista com PDF." },
+/* ── SLIDE 03: BENEFÍCIOS IMEDIATOS DA PLATAFORMA ──────────────────────── */
+const CORE_BENEFITS = [
+  {
+    icon: Box,
+    color: BNB.red,
+    title: "Controle de Estoque Vivo",
+    desc: "Cada proposta rastreada por status, agência, programa e projetista — sem perder prazo.",
+  },
+  {
+    icon: Link2,
+    color: BNB.orange,
+    title: "Envio Digital pelo Produtor",
+    desc: "Link seguro por token no celular, sem login e sem papel solto na agência.",
+  },
+  {
+    icon: ClipboardCheck,
+    color: BNB.green,
+    title: "Validação Pré-Central",
+    desc: "Conferência item a item antes do envio: erro barrado na origem não trava a Central.",
+  },
+  {
+    icon: ShieldCheck,
+    color: BNB.blue,
+    title: "Padrão Técnico + LGPD",
+    desc: ".xlsm oficial com macros intactas, 27 regras BNB e sigilo local no navegador.",
+  },
 ];
 
-export function SlideSolution() {
+export function SlideBenefits({
+  metrics,
+  onZoom,
+}: {
+  metrics: PitchMetrics;
+  onZoom: (payload: MediaZoomPayload) => void;
+}) {
   return (
     <div className="relative flex h-full w-full flex-col justify-center overflow-hidden px-6 sm:px-14 lg:px-20">
       <AmbientBackdrop variant="bnb-light" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-7">
+      <div className="relative z-10 mx-auto w-full max-w-6xl space-y-5">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EXEC_EASE }}
+          transition={{ duration: 0.4, ease: EXEC_EASE }}
         >
           <BnbSectionHeader
             index="03"
-            act="Implantação sem Ruptura"
+            act="Benefícios & Visão Geral"
             title={
               <>
-                Preserva o <span style={{ color: BNB.red }}>.xlsm oficial</span> e blinda toda a esteira
+                Os <span style={{ color: BNB.red }}>4 benefícios imediatos</span> na rotina do banco
               </>
             }
-            subtitle="Uma camada inteligente que se encaixa no processo atual do Banco do Nordeste — entrega imediata, curva de adoção curta e risco técnico mínimo."
+            subtitle={`Sem trocar sistemas core: já gerencia ${formatCompactBRL(metrics.totalVolume)} e ${formatInt(metrics.totalProposals)} propostas em produção real.`}
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {PIPELINE_STEPS.map((st, idx) => (
-            <motion.div
-              key={st.step}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.06 + idx * 0.055, ease: EXEC_EASE }}
-              className="rounded-2xl border border-[#E6E6E6] bg-white p-5 shadow-[0_6px_24px_-14px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_30px_-14px_rgba(166,25,60,0.22)] transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-xl text-white"
-                  style={{ backgroundColor: st.color }}
-                >
-                  <st.icon className="h-5 w-5" />
-                </div>
-                <span className="font-mono text-2xl font-black text-[#E2E2E2]">{st.step}</span>
-              </div>
-              <p
-                className="mt-4 text-[10px] font-black uppercase tracking-[0.18em]"
-                style={{ color: st.color }}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EXEC_EASE }}
+            className="lg:col-span-5 grid grid-cols-1 gap-3"
+          >
+            {CORE_BENEFITS.map((b) => (
+              <div
+                key={b.title}
+                className="rounded-2xl border border-[#E6E6E6] bg-white p-4 shadow-sm flex items-start gap-3.5"
               >
-                {st.subtitle}
-              </p>
-              <h3 className="mt-1 text-base font-extrabold text-[#2B2B2B]">{st.title}</h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-[#646464] leading-relaxed">{st.desc}</p>
-            </motion.div>
-          ))}
-        </div>
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+                  style={{ backgroundColor: b.color }}
+                >
+                  <b.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#2B2B2B]">{b.title}</h3>
+                  <p className="mt-0.5 text-xs text-[#646464] leading-relaxed">{b.desc}</p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {[
-            { label: "Zero ruptura de TI", text: "Não substitui sistemas core; alimenta-os com propostas limpas.", accent: BNB.red },
-            { label: "LGPD por arquitetura", text: "Dados pessoais do PRONAF A2 processados só no navegador.", accent: BNB.green },
-            { label: "Multi-agência nativo", text: "Controle de acesso granular (RBAC) por usuário e unidade.", accent: BNB.blue },
-          ].map((b) => (
-            <div
-              key={b.label}
-              className="rounded-xl bg-[#F8F8F8] border border-[#E8E8E8] px-4 py-3 text-xs text-[#646464]"
-            >
-              <strong className="block text-[11px] uppercase tracking-wider mb-0.5" style={{ color: b.accent }}>
-                {b.label}
-              </strong>
-              {b.text}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: EXEC_EASE }}
+            className="lg:col-span-7 space-y-2.5"
+          >
+            <BrowserFrame
+              src="/pitch/screen-dashboard.jpg"
+              alt="Central de Comando — Dashboard Executivo Real"
+              urlLabel="supergestao / dashboard"
+              caption="Tela real: Central de Comando com estoque, aprovações e documentação em tempo real"
+              onZoom={onZoom}
+              aspectClass="aspect-[16/8.6]"
+            />
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#646464]">
+              <CheckCircle2 className="h-4 w-4 text-[#07A684]" />
+              <span>
+                <strong className="text-[#2B2B2B]">Agência e Superintendência</strong> enxergam o mesmo número — sem planilhas paralelas.
+              </span>
             </div>
-          ))}
+          </motion.div>
         </div>
       </div>
     </div>

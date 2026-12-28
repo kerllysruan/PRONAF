@@ -15,7 +15,7 @@ import {
 
 describe("pitchData", () => {
   it("keeps the executive pitch deck timed to exactly 5 minutes (300 seconds)", () => {
-    expect(PITCH_SLIDES_META).toHaveLength(10);
+    expect(PITCH_SLIDES_META).toHaveLength(8);
     const totalSeconds = PITCH_SLIDES_META.reduce((acc, s) => acc + s.targetSeconds, 0);
     expect(totalSeconds).toBe(300);
   });

@@ -10,19 +10,14 @@ import type { PitchMetrics } from "./types";
 import { PitchControls } from "./PitchControls";
 import { PitchSpeakerNotes } from "./PitchSpeakerNotes";
 import { PitchOverviewGrid } from "./PitchOverviewGrid";
-import { EXEC_EASE, ScreenshotLightbox } from "./PitchEffects";
-import { SlideChallenge, SlideHero, SlideSolution } from "./slides/SlidesIntro";
+import { EXEC_EASE, ScreenshotLightbox, type MediaZoomPayload } from "./PitchEffects";
+import { SlideBenefits, SlideHero, SlideProblems } from "./slides/SlidesIntro";
 import {
-  SlideDemoDashboard,
-  SlideDemoPronafA2,
-  SlideTraction,
+  SlideDocSubmission,
+  SlideDocValidation,
+  SlideStockControl,
 } from "./slides/SlidesTraction";
-import {
-  SlideDocumentation,
-  SlideEcosystem,
-  SlideRoadmap,
-  SlideScaleSimulator,
-} from "./slides/SlidesScale";
+import { SlideAuthorization, SlideBestHighlights } from "./slides/SlidesScale";
 
 const PITCH_DURATION_SECONDS = 5 * 60; // 05:00 executive pitch
 
@@ -34,11 +29,7 @@ export default function ApresentacaoBnbPage() {
   const [showNotes, setShowNotes] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [zoomImage, setZoomImage] = useState<{
-    src: string;
-    title: string;
-    caption?: string;
-  } | null>(null);
+  const [zoomMedia, setZoomMedia] = useState<MediaZoomPayload | null>(null);
 
   const [remainingSeconds, setRemainingSeconds] = useState(PITCH_DURATION_SECONDS);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -111,20 +102,19 @@ export default function ApresentacaoBnbPage() {
     navigate("/");
   }, [navigate]);
 
-  // Keyboard presenter shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
 
       if (e.key === "Escape") {
-        if (zoomImage) setZoomImage(null);
+        if (zoomMedia) setZoomMedia(null);
         else if (showOverview) setShowOverview(false);
         else if (showNotes) setShowNotes(false);
         return;
       }
 
-      if (zoomImage || showOverview) return;
+      if (zoomMedia || showOverview) return;
 
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
         e.preventDefault();
@@ -146,7 +136,7 @@ export default function ApresentacaoBnbPage() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleNext, handlePrev, handleToggleFullscreen, showNotes, showOverview, zoomImage]);
+  }, [handleNext, handlePrev, handleToggleFullscreen, showNotes, showOverview, zoomMedia]);
 
   const renderSlide = () => {
     switch (activeSlide.id) {
@@ -158,24 +148,20 @@ export default function ApresentacaoBnbPage() {
             onStartTimer={() => setTimerRunning(true)}
           />
         );
-      case "desafio":
-        return <SlideChallenge />;
-      case "solucao":
-        return <SlideSolution />;
-      case "tracao":
-        return <SlideTraction metrics={metrics} />;
-      case "demo-dashboard":
-        return <SlideDemoDashboard onZoom={setZoomImage} />;
-      case "demo-pronaf-a2":
-        return <SlideDemoPronafA2 metrics={metrics} onZoom={setZoomImage} />;
-      case "demo-documentacao":
-        return <SlideDocumentation metrics={metrics} onZoom={setZoomImage} />;
-      case "ecossistema":
-        return <SlideEcosystem metrics={metrics} />;
-      case "impacto-escala":
-        return <SlideScaleSimulator metrics={metrics} />;
-      case "proximos-passos":
-        return <SlideRoadmap onExit={handleExit} />;
+      case "problemas":
+        return <SlideProblems />;
+      case "beneficios":
+        return <SlideBenefits metrics={metrics} onZoom={setZoomMedia} />;
+      case "controle-estoque":
+        return <SlideStockControl metrics={metrics} onZoom={setZoomMedia} />;
+      case "envio-documentacao":
+        return <SlideDocSubmission metrics={metrics} onZoom={setZoomMedia} />;
+      case "validacao-documentos":
+        return <SlideDocValidation metrics={metrics} onZoom={setZoomMedia} />;
+      case "melhores-pontos":
+        return <SlideBestHighlights metrics={metrics} onZoom={setZoomMedia} />;
+      case "autorizacao":
+        return <SlideAuthorization onExit={handleExit} />;
       default:
         return (
           <SlideHero
@@ -187,7 +173,7 @@ export default function ApresentacaoBnbPage() {
     }
   };
 
-  const isDarkSlide = activeSlide.id === "abertura" || activeSlide.id === "proximos-passos";
+  const isDarkSlide = activeSlide.id === "abertura" || activeSlide.id === "autorizacao";
 
   return (
     <div
@@ -195,7 +181,6 @@ export default function ApresentacaoBnbPage() {
         isDarkSlide ? "bg-[#7E112D] text-white" : "bg-white text-[#2B2B2B]"
       }`}
     >
-      {/* Main animated slide stage */}
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={activeSlide.id}
@@ -210,7 +195,6 @@ export default function ApresentacaoBnbPage() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Presenter Dock & Controls */}
       <PitchControls
         currentIndex={currentIndex}
         totalSlides={totalSlides}
@@ -235,14 +219,12 @@ export default function ApresentacaoBnbPage() {
         onExit={handleExit}
       />
 
-      {/* Speaker Notes Drawer (toggle with N) */}
       <PitchSpeakerNotes
         open={showNotes}
         slide={activeSlide}
         onClose={() => setShowNotes(false)}
       />
 
-      {/* Slide Overview Grid (toggle with O/G) */}
       <PitchOverviewGrid
         open={showOverview}
         slides={PITCH_SLIDES_META}
@@ -251,8 +233,7 @@ export default function ApresentacaoBnbPage() {
         onClose={() => setShowOverview(false)}
       />
 
-      {/* Lightbox for zooming real platform screenshots */}
-      <ScreenshotLightbox image={zoomImage} onClose={() => setZoomImage(null)} />
+      <ScreenshotLightbox image={zoomMedia} onClose={() => setZoomMedia(null)} />
     </div>
   );
 }

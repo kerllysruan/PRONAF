@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, Maximize2 } from "lucide-react";
+import { X, Maximize2, Video, Image as ImageIcon } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Paleta Oficial Banco do Nordeste (Padrão Cromático — Manual da Marca)
@@ -206,12 +206,20 @@ export function BnbSectionHeader({
   );
 }
 
+export interface MediaZoomPayload {
+  src: string;
+  videoSrc?: string;
+  title: string;
+  caption?: string;
+}
+
 interface BrowserFrameProps {
   src: string;
+  videoSrc?: string;
   alt: string;
   urlLabel: string;
   caption?: string;
-  onZoom?: (payload: { src: string; title: string; caption?: string }) => void;
+  onZoom?: (payload: MediaZoomPayload) => void;
   className?: string;
   aspectClass?: string;
   fitMode?: "cover" | "contain";
@@ -219,6 +227,7 @@ interface BrowserFrameProps {
 
 export function BrowserFrame({
   src,
+  videoSrc,
   alt,
   urlLabel,
   caption,
@@ -227,12 +236,18 @@ export function BrowserFrame({
   aspectClass = "aspect-[16/10]",
   fitMode = "cover",
 }: BrowserFrameProps) {
+  const [showVideo, setShowVideo] = useState(Boolean(videoSrc));
+
+  useEffect(() => {
+    setShowVideo(Boolean(videoSrc));
+  }, [videoSrc]);
+
   return (
     <div
       className={`group relative rounded-xl border border-[#E2E2E2] bg-white shadow-[0_14px_40px_-16px_rgba(166,25,60,0.18)] overflow-hidden ${
         onZoom ? "cursor-zoom-in" : ""
       } ${className}`}
-      onClick={() => onZoom?.({ src, title: alt, caption })}
+      onClick={() => onZoom?.({ src, videoSrc, title: alt, caption })}
     >
       {/* Minimal browser chrome in BNB institutional neutral */}
       <div className="flex items-center gap-2 border-b border-[#EAEAEA] bg-[#F7F7F7] px-3 py-1.5">
@@ -245,25 +260,53 @@ export function BrowserFrame({
           <span className="h-1.5 w-1.5 rounded-full bg-[#07A684]" />
           {urlLabel}
         </div>
+        {videoSrc && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowVideo((v) => !v);
+            }}
+            className="inline-flex items-center gap-1 rounded-full bg-[#A6193C]/10 hover:bg-[#A6193C]/20 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#A6193C] transition-colors"
+            title={showVideo ? "Ver captura estática" : "Reproduzir vídeo real de uso"}
+          >
+            {showVideo ? <Video className="h-2.5 w-2.5" /> : <ImageIcon className="h-2.5 w-2.5" />}
+            <span>{showVideo ? "Vídeo real" : "Print real"}</span>
+          </button>
+        )}
         {onZoom && (
           <Maximize2 className="h-3.5 w-3.5 text-[#646464] opacity-70 group-hover:opacity-100 group-hover:text-[#A6193C] transition-all" />
         )}
       </div>
 
-      {/* Real screenshot */}
+      {/* Real screenshot or real looping usage video */}
       <div className={`relative w-full ${aspectClass} bg-white overflow-hidden`}>
-        <img
-          src={src}
-          alt={alt}
-          className={`h-full w-full ${
-            fitMode === "contain" ? "object-contain object-center" : "object-cover object-top"
-          } transition-transform duration-500 ease-out group-hover:scale-[1.015]`}
-          loading="eager"
-        />
+        {videoSrc && showVideo ? (
+          <video
+            src={videoSrc}
+            poster={src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className={`h-full w-full ${
+              fitMode === "contain" ? "object-contain object-center" : "object-cover object-top"
+            }`}
+          />
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            className={`h-full w-full ${
+              fitMode === "contain" ? "object-contain object-center" : "object-cover object-top"
+            } transition-transform duration-500 ease-out group-hover:scale-[1.015]`}
+            loading="eager"
+          />
+        )}
         {onZoom && (
           <div className="absolute bottom-2.5 right-2.5 rounded-full bg-[#A6193C] px-3 py-1 text-[10px] font-bold text-white shadow-md opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5">
             <Maximize2 className="h-3 w-3" />
-            Ampliar tela
+            {videoSrc ? "Ampliar vídeo / tela" : "Ampliar tela"}
           </div>
         )}
       </div>
@@ -277,7 +320,7 @@ export function BrowserFrame({
 }
 
 interface ScreenshotLightboxProps {
-  image: { src: string; title: string; caption?: string } | null;
+  image: MediaZoomPayload | null;
   onClose: () => void;
 }
 
@@ -315,8 +358,21 @@ export function ScreenshotLightbox({ image, onClose }: ScreenshotLightboxProps) 
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="max-h-[80vh] overflow-auto bg-white">
-              <img src={image.src} alt={image.title} className="w-full h-auto block" />
+            <div className="max-h-[82vh] overflow-auto bg-white">
+              {image.videoSrc ? (
+                <video
+                  src={image.videoSrc}
+                  poster={image.src}
+                  controls
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-auto block"
+                />
+              ) : (
+                <img src={image.src} alt={image.title} className="w-full h-auto block" />
+              )}
             </div>
           </motion.div>
         </motion.div>
