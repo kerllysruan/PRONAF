@@ -24,7 +24,7 @@ import {
   SlideScaleSimulator,
 } from "./slides/SlidesScale";
 
-const PITCH_DURATION_SECONDS = 10 * 60; // 10:00 executive pitch
+const PITCH_DURATION_SECONDS = 5 * 60; // 05:00 executive pitch
 
 export default function ApresentacaoBnbPage() {
   const navigate = useNavigate();
@@ -187,18 +187,24 @@ export default function ApresentacaoBnbPage() {
     }
   };
 
+  const isDarkSlide = activeSlide.id === "abertura" || activeSlide.id === "proximos-passos";
+
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#050d0a] text-white select-none">
+    <div
+      className={`relative h-screen w-screen overflow-hidden select-none transition-colors duration-300 ${
+        isDarkSlide ? "bg-[#7E112D] text-white" : "bg-white text-[#2B2B2B]"
+      }`}
+    >
       {/* Main animated slide stage */}
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={activeSlide.id}
           custom={direction}
-          initial={{ opacity: 0, x: direction * 28 }}
+          initial={{ opacity: 0, x: direction * 24 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -24 }}
-          transition={{ duration: 0.34, ease: EXEC_EASE }}
-          className="h-full w-full overflow-y-auto pt-14 pb-20"
+          exit={{ opacity: 0, x: direction * -20 }}
+          transition={{ duration: 0.3, ease: EXEC_EASE }}
+          className="h-full w-full overflow-y-auto pt-12 pb-16"
         >
           {renderSlide()}
         </motion.div>
@@ -208,6 +214,7 @@ export default function ApresentacaoBnbPage() {
       <PitchControls
         currentIndex={currentIndex}
         totalSlides={totalSlides}
+        isDarkSlide={isDarkSlide}
         onPrev={handlePrev}
         onNext={handleNext}
         onGoTo={goTo}

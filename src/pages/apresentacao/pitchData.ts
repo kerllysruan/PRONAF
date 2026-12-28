@@ -86,13 +86,13 @@ export const VERIFIED_SNAPSHOT_METRICS: PitchMetrics = {
     tokensIssued: 316,
   },
   byStatus: [
-    { status: "AGUARDANDO ENTREVISTA", label: "Aguard. Entrevista", qty: 108, value: 5365800.0, color: "#f59e0b" },
-    { status: "AUTORIZADO ENVIO CENTRAL", label: "Autorizado Central", qty: 104, value: 5490599.58, color: "#38bdf8" },
-    { status: "CONCLUÍDO", label: "Concluído", qty: 89, value: 5022826.32, color: "#10b981" },
-    { status: "DOCUMENTAÇÃO PENDENTE", label: "Doc. Pendente", qty: 28, value: 1941658.83, color: "#a78bfa" },
-    { status: "ENVIADO PARA CENTRAL", label: "Enviado Central", qty: 24, value: 2233085.97, color: "#2dd4bf" },
-    { status: "RESTRIÇÃO", label: "Restrição Precoce", qty: 21, value: 1290816.72, color: "#f43f5e" },
-    { status: "OUTROS", label: "Em Análise / Doc. OK", qty: 11, value: 821666.22, color: "#94a3b8" },
+    { status: "AGUARDANDO ENTREVISTA", label: "Aguard. Entrevista", qty: 108, value: 5365800.0, color: "#F68B1F" },
+    { status: "AUTORIZADO ENVIO CENTRAL", label: "Autorizado Central", qty: 104, value: 5490599.58, color: "#0996B6" },
+    { status: "CONCLUÍDO", label: "Concluído", qty: 89, value: 5022826.32, color: "#07A684" },
+    { status: "DOCUMENTAÇÃO PENDENTE", label: "Doc. Pendente", qty: 28, value: 1941658.83, color: "#BA2172" },
+    { status: "ENVIADO PARA CENTRAL", label: "Enviado Central", qty: 24, value: 2233085.97, color: "#1B7A96" },
+    { status: "RESTRIÇÃO", label: "Restrição Precoce", qty: 21, value: 1290816.72, color: "#A6193C" },
+    { status: "OUTROS", label: "Em Análise / Doc. OK", qty: 11, value: 821666.22, color: "#646464" },
   ],
   byProgram: [
     { program: "PRONAF A", shortLabel: "PRONAF A (699/368)", qty: 354, value: 18395150.43, pct: 83.0 },
@@ -128,24 +128,24 @@ export const VERIFIED_SNAPSHOT_METRICS: PitchMetrics = {
 function normalizeStatusBucket(raw: string): { key: string; label: string; color: string } {
   const s = (raw || "").trim().toUpperCase();
   if (s === "CONCLUÍDO" || s === "CONCLUIDO" || s === "CONTRATADO") {
-    return { key: "CONCLUÍDO", label: "Concluído", color: "#10b981" };
+    return { key: "CONCLUÍDO", label: "Concluído", color: "#07A684" };
   }
   if (s.includes("AUTORIZADO ENVIO")) {
-    return { key: "AUTORIZADO ENVIO CENTRAL", label: "Autorizado Central", color: "#38bdf8" };
+    return { key: "AUTORIZADO ENVIO CENTRAL", label: "Autorizado Central", color: "#0996B6" };
   }
   if (s === "ENVIADO PARA CENTRAL") {
-    return { key: "ENVIADO PARA CENTRAL", label: "Enviado Central", color: "#2dd4bf" };
+    return { key: "ENVIADO PARA CENTRAL", label: "Enviado Central", color: "#1B7A96" };
   }
   if (s === "AGUARDANDO ENTREVISTA") {
-    return { key: "AGUARDANDO ENTREVISTA", label: "Aguard. Entrevista", color: "#f59e0b" };
+    return { key: "AGUARDANDO ENTREVISTA", label: "Aguard. Entrevista", color: "#F68B1F" };
   }
   if (s.includes("RESTRI")) {
-    return { key: "RESTRIÇÃO", label: "Restrição Precoce", color: "#f43f5e" };
+    return { key: "RESTRIÇÃO", label: "Restrição Precoce", color: "#A6193C" };
   }
   if (s.includes("DOCUMENTA") && s.includes("PEND")) {
-    return { key: "DOCUMENTAÇÃO PENDENTE", label: "Doc. Pendente", color: "#a78bfa" };
+    return { key: "DOCUMENTAÇÃO PENDENTE", label: "Doc. Pendente", color: "#BA2172" };
   }
-  return { key: "OUTROS", label: "Em Análise / Doc. OK", color: "#94a3b8" };
+  return { key: "OUTROS", label: "Em Análise / Doc. OK", color: "#646464" };
 }
 
 function normalizeProgramBucket(raw: string): { key: string; shortLabel: string } {
@@ -415,173 +415,163 @@ export const PITCH_SLIDES_META: PitchSlideMeta[] = [
     id: "abertura",
     number: 1,
     act: "Abertura",
-    title: "SuperGestão PRONAF",
-    timeRange: "0:00 – 0:45",
-    targetSeconds: 45,
+    title: "SuperGestão PRONAF — Autorização de Implantação",
+    timeRange: "0:00 – 0:25",
+    targetSeconds: 25,
     headlineScript:
-      "Senhores diretores, hoje não vou mostrar uma ideia. Vou mostrar uma plataforma que já gerencia R$ 22 milhões em crédito rural no Banco do Nordeste — e que pode multiplicar a velocidade da nossa rede.",
+      "Senhores diretores, em 5 minutos vou mostrar as funcionalidades e benefícios de uma plataforma já validada com R$ 22 milhões em operação — e pedir autorização para implantar a Fase 1.",
     talkingPoints: [
-      "Cumprimentar a Diretoria Executiva e contextualizar a missão do BNB na agricultura familiar.",
-      "Ancorar os 3 números reais logo nos primeiros 20 segundos: carteira, propostas e municípios.",
-      "Deixar claro o objetivo dos 10 minutos: decidir o próximo passo de escala regional.",
+      "Abrir direto no propósito: autorizar implantação, sem rodeios.",
+      "Destacar os 3 números reais nos primeiros 15s: carteira, propostas e municípios.",
+      "Tom executivo e seguro: funcionalidade concreta, benefício mensurável.",
     ],
-    transitionHook: "Antes de falar da plataforma, vamos olhar onde o tempo e o dinheiro escapam hoje na ponta.",
-    executiveQuestion: "Quanto crédito deixamos de contratar este ano apenas por atrito operacional?",
+    transitionHook: "Primeiro: o que perdemos hoje sem essas funcionalidades na ponta.",
+    executiveQuestion: "Qual o custo de mais um mês sem padronização na entrada da Central?",
   },
   {
     id: "desafio",
     number: 2,
-    act: "O Desafio",
-    title: "Onde o Crédito Rural Perde Velocidade",
-    timeRange: "0:45 – 1:45",
-    targetSeconds: 60,
+    act: "O Custo de Não Agir",
+    title: "Cada Mês sem Padrão Custa Tempo e Fila",
+    timeRange: "0:25 – 0:50",
+    targetSeconds: 25,
     headlineScript:
-      "Entre a intenção do produtor e o recurso na conta existem quatro vazamentos invisíveis que custam SLA na agência e sobrecarregam a Central.",
+      "Entre a entrevista e o recurso na conta há quatro gargalos que tiram velocidade da agência e incham a fila da Central — todos resolvidos pela nossa plataforma.",
     talkingPoints: [
-      "Planilhas desconectadas e risco de erro manual em macros e fórmulas críticas.",
-      "Devoluções na Central por documentação incompleta ou fora do padrão.",
-      "Falta de crítica técnica padronizada antes do envio (rebanho projetado e suporte forrageiro).",
-      "Baixa visibilidade consolidada do estoque para gestão regional em tempo real.",
+      "Planilhas soltas → quebra de macros e versões duplicadas.",
+      "Documentos sem pré-validação → devoluções na Central.",
+      "Crítica técnica tardia (F3/F4) e gestão no retrovisor.",
     ],
-    transitionHook: "Foi exatamente para fechar esses quatro gargalos, sem trocar o fluxo que o BNB já confia, que nasceu o SuperGestão PRONAF.",
-    executiveQuestion: "Quantas vezes a mesma proposta volta da Central antes de ser contratada?",
+    transitionHook: "Veja como cada funcionalidade fecha um desses gargalos sem romper o fluxo atual.",
+    executiveQuestion: "Quantas horas por semana a agência perde corrigindo erros evitáveis?",
   },
   {
     id: "solucao",
     number: 3,
-    act: "A Solução",
-    title: "Uma Plataforma Única, Ponta a Ponta",
-    timeRange: "1:45 – 2:30",
-    targetSeconds: 45,
+    act: "Funcionalidades & Fluxo",
+    title: "Preserva o .xlsm Oficial e Blinda a Esteira",
+    timeRange: "0:50 – 1:20",
+    targetSeconds: 30,
     headlineScript:
-      "Construímos uma esteira digital completa: do credenciamento do projetista até a proposta pronta, auditada e rastreável para a Central do BNB.",
+      "São 6 módulos integrados com um benefício central: implantação sem ruptura. Mantemos o .xlsm oficial intacto e entregamos cada proposta limpa, criticada e rastreável.",
     talkingPoints: [
-      "6 etapas integradas em uma única interface institucional.",
-      "Não substitui os sistemas core do banco — alimenta-os com propostas limpas, criticadas e completas.",
-      "Compatibilidade nativa com o arquivo .xlsm oficial preservando 100% das macros e botões.",
+      "Conectar cada etapa ao benefício: credenciamento (qualidade), PRONAF A2 (agilidade), crítica (risco), token (zero-papel), Central (SLA), painel (controle).",
+      "Curva de adoção curta porque não exige trocar sistemas core do BNB.",
     ],
-    transitionHook: "Promessa qualquer slide faz. Vamos aos números reais que já estão rodando hoje em produção.",
-    executiveQuestion: "E se cada agência recebesse a proposta já pré-auditada antes da entrevista?",
+    transitionHook: "E isso não é teoria — já gera resultado real em duas agências.",
+    executiveQuestion: "Quanto mais rápido implantamos quando não há ruptura de TI?",
   },
   {
     id: "tracao",
     number: 4,
-    act: "Tração Real",
-    title: "Não é Conceito. Já Opera em Produção.",
-    timeRange: "2:30 – 3:30",
-    targetSeconds: 60,
+    act: "Benefício Provado",
+    title: "Validado em Campo: R$ 22,17 mi em 2 Agências",
+    timeRange: "1:20 – 1:50",
+    targetSeconds: 30,
     headlineScript:
-      "Estes dados são puxados ao vivo da base de operação em duas agências do Maranhão: Governador Nunes Freire e Santa Inês.",
+      "Estes números vêm ao vivo do banco de produção: R$ 22,17 milhões em gestão ativa, 385 propostas e cobertura em 48 municípios do Maranhão.",
     talkingPoints: [
-      "Destacar o volume total sob gestão (R$ 22,17 mi) e 385 propostas ativas em 50 municípios.",
-      "Mostrar a predominância de PRONAF A (83% do volume), seguido por Mais Alimentos (434).",
-      "Explicar o pico de abril (migração inicial da carteira) e a retomada forte em agosto/setembro.",
+      "Enfatizar prova real: não é maquete nem protótipo.",
+      "83% do volume em PRONAF A — aderência exata ao foco estratégico do BNB.",
     ],
-    transitionHook: "Agora quero mostrar rapidamente como a diretoria enxerga isso na tela — sem planilhas soltas.",
-    executiveQuestion: "Qual seria o impacto se tivéssemos essa mesma clareza em cada superintendência?",
+    transitionHook: "Agora olhem rapidamente os 3 principais módulos que geram esse benefício.",
+    executiveQuestion: "Qual o ganho de replicar esse resultado na regional inteira?",
   },
   {
     id: "demo-dashboard",
     number: 5,
-    act: "Plataforma",
-    title: "Controle Executivo em Tempo Real",
-    timeRange: "3:30 – 4:30",
-    targetSeconds: 60,
+    act: "Dashboard & Controle",
+    title: "Agência e Superintendência Vendo o Mesmo Número",
+    timeRange: "1:50 – 2:20",
+    targetSeconds: 30,
     headlineScript:
-      "Esta é a tela real de gestão. Clique na imagem se quiser ampliar — o gerente e a diretoria enxergam cada etapa do funil, por agência, por programa e por projetista.",
+      "Funcionalidade: Central de Comando em tempo real. Benefício: zero planilha paralela de segunda-feira — filtros por agência, programa, mês e relatório PDF pronto para comitê.",
     talkingPoints: [
-      "Screenshot real capturado diretamente do módulo Dashboard da plataforma.",
-      "Filtros instantâneos por mês, ano, agência e programa de crédito.",
-      "Exportação de relatório executivo em PDF pronto para comitês e reuniões gerenciais.",
+      "Mostrar tela real do Dashboard (clique para ampliar se perguntarem).",
+      "Benefício direto para a Diretoria: previsibilidade do estoque e cobrança justa de SLA.",
     ],
-    transitionHook: "Mas o verdadeiro diferencial competitivo está no motor técnico que prepara a proposta antes de ela virar fila.",
-    executiveQuestion: "Quanto tempo o gerente economiza toda segunda-feira deixando de consolidar planilhas?",
+    transitionHook: "Na origem da proposta está o nosso maior diferencial técnico.",
+    executiveQuestion: "Quanto tempo gerencial recuperamos já na primeira semana?",
   },
   {
     id: "demo-pronaf-a2",
     number: 6,
-    act: "Motor Técnico",
-    title: "PRONAF A2 Digital & Crítica Automática",
-    timeRange: "4:30 – 5:30",
-    targetSeconds: 60,
+    act: "PRONAF A2 & Crítica",
+    title: "27 Regras Normativas e 2.001 Municípios Calibrados",
+    timeRange: "2:20 – 2:55",
+    targetSeconds: 35,
     headlineScript:
-      "Substituímos a digitação arriscada em planilha por um assistente validado que exporta o próprio .xlsm oficial com as macros intactas — e ainda emite parecer técnico de conformidade.",
+      "Funcionalidade: PRONAF A2 Digital com motor normativo BNB. Benefício: exporta o .xlsm com macros intactas, critica F3/F4 automaticamente, gera parecer PDF e mantém dados pessoais só no navegador (LGPD).",
     talkingPoints: [
-      "Edição cirúrgica do XML interno via JSZip: zero perda de macros VBA, fórmulas ou botões.",
-      "182 inversões técnicas parametrizadas no módulo de Parâmetros Técnicos.",
-      "Cálculo automático de rebanho projetado (F3) e suporte forrageiro (F4) com PDF de conformidade.",
-      "Privacidade por arquitetura (LGPD): dados pessoais do PRONAF A2 processados só no navegador.",
+      "27 regras normativas universais, tetos VMIC (11 UFs), 2.001 municípios com suporte forrageiro (F4) e 1.875 BNB (F1).",
+      "Edição cirúrgica de XML via JSZip: zero erro de macro VBA.",
+      "LGPD por arquitetura: CPF, nomes e renda não trafegam para servidor.",
     ],
-    transitionHook: "Com a proposta tecnicamente blindada, atacamos o segundo maior gargalo do crédito rural: papel e certidões.",
-    executiveQuestion: "Como evitar erro humano sem obrigar o projetista a reaprender o sistema legado?",
+    transitionHook: "Proposta tecnicamente pronta — agora veja como blindamos papel e certidões.",
+    executiveQuestion: "Como padronizar rigor técnico sem atrasar o projetista?",
   },
   {
     id: "demo-documentacao",
     number: 7,
-    act: "Risco & Compliance",
-    title: "Esteira Documental Zero-Papel",
-    timeRange: "5:30 – 6:30",
-    targetSeconds: 60,
+    act: "Zero-Papel & Risco",
+    title: "2.685 Documentos Auditados Antes da Central",
+    timeRange: "2:55 – 3:25",
+    targetSeconds: 30,
     headlineScript:
-      "Já auditamos 2.685 arquivos digitais dentro da plataforma. O produtor envia pelo celular via link seguro por token, sem criar senha nem ir à agência entregar cópia.",
+      "Funcionalidade: envio por token seguro + Automatizador de Certidões. Benefício: 2.685 arquivos auditados e 298 erros barrados na agência antes de travar a Central.",
     talkingPoints: [
-      "73,7% dos documentos já aprovados (1.979) com rastreabilidade completa de quem revisou.",
-      "11,1% (298) reprovados com motivo claro para correção imediata — antes de travar na Central.",
-      "316 tokens únicos emitidos + módulo dedicado de Automatizador de Certidões.",
+      "Produtor envia pelo celular sem login (316 tokens emitidos).",
+      "73,7% aprovados com trilha completa de auditoria — benefício direto para Compliance.",
     ],
-    transitionHook: "Tudo isso funciona porque o ecossistema externo — os projetistas — também trabalha dentro da mesma regra.",
-    executiveQuestion: "Quanto retrabalho evitamos ao barrar 298 documentos ruins antes da mesa da Central?",
+    transitionHook: "E os projetistas externos? Eles adotam porque também ganham tempo.",
+    executiveQuestion: "Quanto retrabalho poupamos barrando 298 erros antes da fila?",
   },
   {
     id: "ecossistema",
     number: 8,
-    act: "Ecossistema",
-    title: "Projetistas, Funil & Governança",
-    timeRange: "6:30 – 7:30",
-    targetSeconds: 60,
+    act: "Ecossistema & RBAC",
+    title: "21 Projetistas na Regra e Governança Pronta",
+    timeRange: "3:25 – 3:50",
+    targetSeconds: 25,
     headlineScript:
-      "Hoje 21 projetistas credenciados operam dentro do padrão. E mais: 21 propostas com restrição foram detectadas cedo — R$ 1,29 milhão em retrabalho evitado na fila da Central.",
+      "Funcionalidade: portal de projetistas credenciados e RBAC multi-agência. Benefício: 21 projetistas operando no padrão e R$ 1,29 milhão em restrições detectadas cedo.",
     talkingPoints: [
-      "Portal próprio para auto-cadastro e validação de projetistas pela equipe técnica.",
-      "Controle de Acesso (RBAC) granular por usuário, papel e agência.",
-      "Visibilidade clara do pipeline: R$ 5,02M concluídos, R$ 5,49M autorizados Central, R$ 2,23M já enviados.",
+      "Isolamento por agência, papéis granulares e auto-logout em 30 minutos.",
+      "Prova de adoção: quem usa na ponta já validou o fluxo.",
     ],
-    transitionHook: "Agora a pergunta que todo diretor faz: o que isso significa em escala para o Banco do Nordeste?",
-    executiveQuestion: "Como transformar nossa rede de projetistas de gargalo em acelerador com governança?",
+    transitionHook: "Agora o número que transforma funcionalidade em decisão executiva.",
+    executiveQuestion: "O que impede replicar essa governança para mais 8 agências agora?",
   },
   {
     id: "impacto-escala",
     number: 9,
-    act: "Escala BNB",
-    title: "Do Piloto de 2 Agências à Escala da Rede",
-    timeRange: "7:30 – 9:00",
-    targetSeconds: 90,
+    act: "Business Case",
+    title: "Autorizar 10 Agências Destrava Escala Real",
+    timeRange: "3:50 – 4:25",
+    targetSeconds: 35,
     headlineScript:
-      "Use o controle abaixo para simular a expansão. Mantendo apenas o ritmo já provado nas 2 agências piloto, veja o volume sob gestão ao expandir para 10, 25 ou 100 agências.",
+      "Simulação linear direta pela média real das 2 agências piloto: autorizar 10 agências representa ~R$ 111 milhões sob o mesmo padrão de qualidade e controle.",
     talkingPoints: [
-      "Reforçar com transparência: a projeção linear é baseada na média REAL das 2 agências em operação hoje.",
-      "Destacar os ganhos qualitativos: padronização técnica, compliance auditável, inclusão financeira com rigor.",
-      "Convidar um diretor a escolher um número de agências para simular ao vivo.",
+      "Deixar claro: estimativa linear transparente, sem prometer ganho mágico.",
+      "Mover o slider se algum diretor pedir 25, 50 ou 100 agências.",
     ],
-    transitionHook: "Não estamos pedindo um salto no escuro. Estamos propondo uma expansão controlada em três passos.",
-    executiveQuestion: "Quantas agências da nossa regional podemos colocar na primeira onda?",
+    transitionHook: "Por isso nossa proposta é simples, segura e mensurável.",
+    executiveQuestion: "Quantas agências queremos operando nesse padrão no próximo ciclo?",
   },
   {
     id: "proximos-passos",
     number: 10,
-    act: "Decisão",
-    title: "Próximos Passos: 180 Dias para Escala",
-    timeRange: "9:00 – 10:00",
-    targetSeconds: 60,
+    act: "Autorização",
+    title: "Decisão: Autorizar Implantação — Fase 1",
+    timeRange: "4:25 – 5:00",
+    targetSeconds: 35,
     headlineScript:
-      "Meu pedido hoje à Diretoria Executiva é objetivo: aprovar uma onda controlada de expansão regional com métricas claras de SLA, taxa de devolução e volume contratado.",
+      "Senhores diretores, fecho com um pedido objetivo: autorizar a implantação oficial da Fase 1 — de 2 para 10 agências — com operação paralela de baixo risco e revisão executiva em 30 dias.",
     talkingPoints: [
-      "30 dias (Fase 1): Consolidação e expansão de 2 para 10 agências prioritárias no Maranhão.",
-      "90 dias (Fase 2): Painel da Superintendência, homologação institucional de segurança e KPIs oficiais.",
-      "180 dias (Fase 3): Modelo replicável para expansão na rede Banco do Nordeste.",
-      "Fechar com disponibilidade imediata para demonstrar a plataforma ao vivo no botão 'Abrir Plataforma'.",
+      "Garantias: baixo risco, início imediato e meta mensurável em 30/90/180 dias.",
+      "Encerrar com silêncio confiante após a pergunta de deliberação.",
     ],
-    transitionHook: "Obrigado pelo tempo, senhores diretores. Estou à disposição para perguntas — e para abrir qualquer módulo ao vivo.",
-    executiveQuestion: "Quem designamos como ponto focal técnico para o piloto das próximas 8 agências?",
+    transitionHook: "Podemos aprovar o início da Fase 1 e definir o ponto focal técnico nesta semana?",
+    executiveQuestion: "Podemos autorizar a Fase 1 (10 agências) com revisão em 30 dias?",
   },
 ];

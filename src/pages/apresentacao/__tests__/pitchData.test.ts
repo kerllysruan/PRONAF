@@ -14,10 +14,10 @@ import {
 } from "../pitchData";
 
 describe("pitchData", () => {
-  it("keeps the executive pitch deck timed to exactly 10 minutes (600 seconds)", () => {
+  it("keeps the executive pitch deck timed to exactly 5 minutes (300 seconds)", () => {
     expect(PITCH_SLIDES_META).toHaveLength(10);
     const totalSeconds = PITCH_SLIDES_META.reduce((acc, s) => acc + s.targetSeconds, 0);
-    expect(totalSeconds).toBe(600);
+    expect(totalSeconds).toBe(300);
   });
 
   it("aggregates raw stock rows into clean non-PII metrics", () => {
